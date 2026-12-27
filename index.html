@@ -47,68 +47,57 @@
       background: rgba(254, 242, 242, 0.88);
     }
 
-/* Contrast fix for icons/controls on inverted Important task cards */
+    /* Contrast fix for icons/controls on inverted Important task cards */
+    html[data-tone="dark"] .task-card.is-important .task-drag-handle,
+    html[data-tone="dark"] .task-card.is-important .task-note {
+      color: rgba(15, 23, 42, 0.72);
+    }
+    html[data-tone="dark"] .task-card.is-important .task-check {
+      border-color: rgba(15, 23, 42, 0.55);
+      color: #0f172a;
+    }
+    html[data-tone="dark"] .task-card.is-important .task-working-btn,
+    html[data-tone="dark"] .task-card.is-important .task-star-btn {
+      background: rgba(15, 23, 42, 0.08);
+      border-color: rgba(15, 23, 42, 0.28);
+      color: #0f172a;
+    }
+    html[data-tone="dark"] .task-card.is-important .task-working-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html[data-tone="dark"] .task-card.is-important .task-star-btn.is-favorite {
+      background: rgba(15, 23, 42, 0.14);
+      border-color: rgba(15, 23, 42, 0.35);
+      color: #d97706;
+    }
 
-/* Dark mode: white card -> dark icons & borders */
-html[data-tone="dark"] .task-card.is-important .task-drag-handle,
-html[data-tone="dark"] .task-card.is-important .task-note {
-  color: rgba(15, 23, 42, 0.72);
-}
+    html[data-tone="light"] .task-card.is-important .task-drag-handle,
+    html[data-tone="light"] .task-card.is-important .task-note {
+      color: rgba(248, 250, 252, 0.78);
+    }
+    html[data-tone="light"] .task-card.is-important .task-check {
+      border-color: rgba(248, 250, 252, 0.78);
+      color: #f8fafc;
+    }
+    html[data-tone="light"] .task-card.is-important .task-working-btn,
+    html[data-tone="light"] .task-card.is-important .task-star-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #f8fafc;
+    }
+    html[data-tone="light"] .task-card.is-important .task-working-btn.is-active {
+      background: var(--accent);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #facc15;
+    }
 
-html[data-tone="dark"] .task-card.is-important .task-check {
-  border-color: rgba(15, 23, 42, 0.55);
-  color: #0f172a;
-}
-
-html[data-tone="dark"] .task-card.is-important .task-working-btn,
-html[data-tone="dark"] .task-card.is-important .task-star-btn {
-  background: rgba(15, 23, 42, 0.08);
-  border-color: rgba(15, 23, 42, 0.28);
-  color: #0f172a;
-}
-
-html[data-tone="dark"] .task-card.is-important .task-working-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-
-html[data-tone="dark"] .task-card.is-important .task-star-btn.is-favorite {
-  background: rgba(15, 23, 42, 0.14);
-  border-color: rgba(15, 23, 42, 0.35);
-  color: #d97706;
-}
-
-/* Light mode: dark card -> white icons & borders */
-html[data-tone="light"] .task-card.is-important .task-drag-handle,
-html[data-tone="light"] .task-card.is-important .task-note {
-  color: rgba(248, 250, 252, 0.78);
-}
-
-html[data-tone="light"] .task-card.is-important .task-check {
-  border-color: rgba(248, 250, 252, 0.78);
-  color: #f8fafc;
-}
-
-html[data-tone="light"] .task-card.is-important .task-working-btn,
-html[data-tone="light"] .task-card.is-important .task-star-btn {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.42);
-  color: #f8fafc;
-}
-
-html[data-tone="light"] .task-card.is-important .task-working-btn.is-active {
-  background: var(--accent);
-  border-color: #ffffff;
-  color: #ffffff;
-}
-
-html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #facc15;
-}
-    
     html[data-tone="light"][data-mode="work"] #today-page .task-card.is-important {
       background: rgba(95, 22, 26, 0.86);
     }
@@ -489,7 +478,7 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
       width: 100%; padding: 11px 16px; border-radius: var(--radius-pill);
       border: 1px solid var(--hairline); background: var(--bg-input); color: var(--text); font-size: 14px; outline: none;
     }
-    .routine-page { overflow-y: auto; gap: 14px; padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: 28px; z-index: 20}
+    .routine-page { overflow-y: auto; gap: 14px; padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: 28px; z-index: 20; }
     #archive-page { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
     .archive-back-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
     .glass-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 28px; background: #0f172a; border: 1px solid var(--hairline); box-shadow: var(--shadow-glass); }
@@ -540,7 +529,7 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
     #app-bg-layer { z-index: 0; background-size: cover; background-position: center; background-color: #020617; }
     #app-bg-gamer-grid { z-index: 1; top: 66.25%; height: 33.75%; overflow: hidden; }
     #app-bg-clouds { z-index: 2; overflow: hidden; }
-    #app-bg-mountains { z-index: 3; top: auto; height: 320px; }
+    #app-bg-mountains { z-index: 3; top: auto; bottom: 0; height: 320px; background: linear-gradient(to top, #020617 0%, #020617 18%, transparent 100%); }
     #bg-accent-ripple { z-index: 4; overflow: hidden; }
     .accent-ripple-wave {
       position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(0);
@@ -617,7 +606,7 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
     <header class="header">
       <h1 id="headerDate" class="header-date">Monday, Dec 21</h1>
       <p id="syncStatusSub" class="header-sub">Local · Offline-ready</p>
-      <div id="workModeBadge" class="work-mode-badge is-hidden" aria-live="polite">Work Mode</div>
+      <div id="workModeBadge" class="work-mode-badge is-hidden" aria-live="polite" title="Tap to switch to Personal Mode for 1 minute">Work Mode</div>
       <div id="selectionBar" class="header-actions is-hidden" aria-live="polite">
         <span id="selectionCount" class="meta-badge">0 selected</span>
         <button id="deleteSelectedBtn" type="button" class="pill-btn pill-btn-sm pill-btn-danger">Delete selected</button>
@@ -818,32 +807,6 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
         <button id="openRoutinesFromSettingsBtn" type="button" class="pill-btn" style="width:100%;">Routines</button>
       </div>
 
-      <div class="work-mode-card">
-        <span class="field-label" style="margin:0;">TODOSYNC KV Cloud Sync</span>
-        <div>
-          <label class="field-label" for="syncWorkerUrlInput">Worker URL</label>
-          <input id="syncWorkerUrlInput" type="url" class="text-input" placeholder="https://your-worker.workers.dev" />
-        </div>
-        <div class="row-2">
-          <div>
-            <label class="field-label" for="syncKeyPersonalInput">Personal Key</label>
-            <input id="syncKeyPersonalInput" type="text" class="text-input" value="kineta-personal" />
-          </div>
-          <div>
-            <label class="field-label" for="syncKeyWorkInput">Work Key</label>
-            <input id="syncKeyWorkInput" type="text" class="text-input" value="kineta-work" />
-          </div>
-        </div>
-        <div>
-          <label class="field-label" for="syncTokenInput">Bearer Token (optional)</label>
-          <input id="syncTokenInput" type="password" class="text-input" placeholder="Matches Worker SYNC_TOKEN" />
-        </div>
-        <div class="flex-row">
-          <button id="saveSyncConfigBtn" type="button" class="pill-btn pill-btn-sm grow">Save Sync</button>
-          <button id="syncNowBtn" type="button" class="pill-btn pill-btn-sm grow">Sync Now</button>
-        </div>
-      </div>
-
       <div>
         <span class="field-label">Background</span>
         <div id="bgPresetGrid" class="preset-grid"></div>
@@ -903,18 +866,38 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
 
       <div class="flex-row">
         <button id="exportBackupBtn" type="button" class="pill-btn grow">Export Backup</button>
-        <button id="importBackupBtn" type="button" class="pill-btn grow">Import Backup</button>
-        <input id="importBackupInput" type="file" accept="application/json" class="is-hidden" />
+        <button id="importMenuToggleBtn" type="button" class="pill-btn grow" aria-expanded="false" aria-controls="importSyncMenu">Import &amp; Sync</button>
       </div>
 
-      <div class="work-mode-card">
-        <span class="field-label" style="margin:0;">Project &amp; Setup Links</span>
-        <ul class="link-list">
-          <li><a href="https://github.com/theboynanook/KinetaTodo/" rel="noopener">github.com/theboynanook/KinetaTodo</a></li>
-          <li><a href="https://kinetatodo.theboynanook.com/" rel="noopener">kinetatodo.theboynanook.com</a></li>
-          <li><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" rel="noopener">GitHub Pages custom domain docs</a></li>
-          <li><a href="https://developers.cloudflare.com/workers/configuration/routing/custom-domains/" rel="noopener">Cloudflare Workers custom domains</a></li>
-        </ul>
+      <div id="importSyncMenu" class="work-mode-card is-hidden">
+        <button id="importBackupBtn" type="button" class="pill-btn" style="width:100%;">Import Backup (JSON)</button>
+        <input id="importBackupInput" type="file" accept="application/json" class="is-hidden" />
+
+        <div style="height:1px;background:var(--hairline);margin:2px 0;"></div>
+
+        <span class="field-label" style="margin:0;">TODOSYNC KV Cloud Sync</span>
+        <div>
+          <label class="field-label" for="syncWorkerUrlInput">Worker URL</label>
+          <input id="syncWorkerUrlInput" type="url" class="text-input" placeholder="https://your-worker.workers.dev" />
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="syncKeyPersonalInput">Personal Key</label>
+            <input id="syncKeyPersonalInput" type="text" class="text-input" value="kineta-personal" />
+          </div>
+          <div>
+            <label class="field-label" for="syncKeyWorkInput">Work Key</label>
+            <input id="syncKeyWorkInput" type="text" class="text-input" value="kineta-work" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="syncTokenInput">Bearer Token (optional)</label>
+          <input id="syncTokenInput" type="password" class="text-input" placeholder="Matches Worker SYNC_TOKEN" />
+        </div>
+        <div class="flex-row">
+          <button id="saveSyncConfigBtn" type="button" class="pill-btn pill-btn-sm grow">Save Sync</button>
+          <button id="syncNowBtn" type="button" class="pill-btn pill-btn-sm grow">Sync Now</button>
+        </div>
       </div>
     </div>
   </div>
@@ -952,8 +935,6 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
       ];
-
-      const FIXED_ACCENT = { key: "blue", hex: "rgba(59, 130, 246, 0.5)", ink: "#ffffff" };
 
       const BG_PRESETS = [
         { key: "aurora-rift", label: "Aurora Rift", tone: "dark" },
@@ -1067,12 +1048,13 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
           '<stop offset="100%" stop-color="#f97316" stop-opacity="0"/>' +
           '</radialGradient>' +
           '</defs>' +
-          '<polygon points="0,320 0,210 170,95 340,215 510,75 680,195 860,65 1040,185 1200,115 1200,320" fill="#1e1b4b" opacity="0.88"/>' +
+          '<polygon points="0,320 0,210 170,95 340,215 510,75 680,195 860,65 1040,185 1200,115 1200,320" fill="#1e1b4b"/>' +
           '<polygon points="510,75 568,116 530,112 510,126 490,114 452,120" fill="#c7d2fe" opacity="0.45"/>' +
           '<polygon points="860,65 920,106 882,102 860,118 836,104 800,112" fill="#c7d2fe" opacity="0.45"/>' +
           '<polygon points="0,320 0,255 120,155 290,260 440,185 595,222 725,222 860,165 1020,255 1160,175 1200,205 1200,320" fill="#0f172a"/>' +
           '<polygon points="120,155 168,185 140,182 120,196 102,184 78,190" fill="#94a3b8" opacity="0.32"/>' +
           '<polygon points="0,320 0,285 210,235 420,295 660,255 910,300 1200,248 1200,320" fill="#020617"/>' +
+          '<rect x="0" y="300" width="1200" height="20" fill="#020617"/>' +
           '<circle class="cf-glow" cx="628" cy="214" r="46" fill="url(#cfHalo)"/>' +
           '<g transform="translate(650,214)">' +
           '<polygon points="0,10 18,-18 36,10" fill="#1e293b"/>' +
@@ -1090,7 +1072,6 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
           '</g></svg>';
       }
 
-      // Precisely tiled six-band zigzag. Matching edges prevent visible seams.
       function buildZigZagSvg() {
         const colors = ["#FCA5A5", "#FDE68A", "#93C5FD", "#86EFAC", "#D8B4FE", "#FFFFFF"];
         const stripes = [];
@@ -1240,12 +1221,11 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
       let manualWorkOverride = null;
       let workPauseTimeout = null;
       let isWorkMode = false;
-      let activeAccent = "blue";
       let activeSoundTheme = "bubble";
       let showWorkingOn = true;
       let bgConfig = { type: "preset", value: "aurora-rift" };
       let syncConfig = {
-        workerUrl: "", // e.g., https://todosync-worker.<subdo>.workers.dev
+        workerUrl: "",
         personalKey: "kineta-personal",
         workKey: "kineta-work",
         token: ""
@@ -1263,8 +1243,6 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
       let isDetailEditing = false;
       let quickAddImportant = false;
       let toastTimer = null;
-      let draggedTaskId = null;
-      let dragDropSlot = null;
       let isClearArchiveConfirming = false;
       let syncDebounceTimer = null;
 
@@ -1288,20 +1266,6 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
       function setSyncStatus(msg) {
         const el = document.getElementById("syncStatusSub");
         if (el) el.textContent = msg;
-      }
-      function triggerAccentRipple(x, y, color) {
-        const layer = document.getElementById("bg-accent-ripple");
-        if (!layer) return;
-        const wave = document.createElement("div");
-        wave.className = "accent-ripple-wave";
-        const size = Math.max(window.innerWidth, window.innerHeight) * 2.1;
-        wave.style.width = size + "px";
-        wave.style.height = size + "px";
-        wave.style.left = (typeof x === "number" ? x : window.innerWidth / 2) + "px";
-        wave.style.top = (typeof y === "number" ? y : window.innerHeight / 2) + "px";
-        wave.style.setProperty("--ripple-color", color || "var(--accent)");
-        layer.appendChild(wave);
-        wave.addEventListener("animationend", function () { wave.remove(); });
       }
 
       let audioCtx = null;
@@ -1408,9 +1372,6 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
 
       function currentModePrefix() {
         return isWorkMode ? "work" : "personal";
-      }
-      function currentSyncKey() {
-        return isWorkMode ? (syncConfig.workKey || "kineta-work") : (syncConfig.personalKey || "kineta-personal");
       }
 
       function saveTasks(markDirty = true) {
@@ -1993,12 +1954,14 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
         document.getElementById("settings-drawer").classList.remove("is-hidden");
       });
       on("settingsCloseBtn", "click", function () { document.getElementById("settings-drawer").classList.add("is-hidden"); });
+      on("settings-drawer", "click", function (e) { if (e.target === e.currentTarget) e.currentTarget.classList.add("is-hidden"); });
       on("clearArchivePageBtn", "click", function () {
         if (!isClearArchiveConfirming) { isClearArchiveConfirming = true; renderArchive(); return; }
         tasks = tasks.filter(function (t) { return !t.completed; });
         isClearArchiveConfirming = false; saveTasks(); renderTasks(); renderArchive();
       });
       on("drawerCloseBtn", "click", function () { document.getElementById("detail-drawer").classList.add("is-hidden"); selectedTaskId = null; });
+      on("detail-drawer", "click", function (e) { if (e.target === e.currentTarget) { e.currentTarget.classList.add("is-hidden"); selectedTaskId = null; } });
       on("drawerEditToggleBtn", "click", function () { isDetailEditing = !isDetailEditing; document.getElementById("drawerRoutinePanel").classList.toggle("is-hidden", !isDetailEditing); });
       on("drawerTitleInput", "input", function (e) { const t = tasks.find(function (x) { return x.id === selectedTaskId; }); if (t) { t.title = e.target.value; saveTasks(); renderTasks(); } });
       on("drawerNoteInput", "input", function (e) { const t = tasks.find(function (x) { return x.id === selectedTaskId; }); if (t) { t.note = e.target.value; saveTasks(); renderTasks(); } });
@@ -2035,6 +1998,29 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
       on("workModeEnabledInput", "change", function (e) { workSchedule.enabled = !!e.target.checked; localStorage.setItem(STORAGE_KEYS.workSchedule, JSON.stringify(workSchedule)); syncActiveModeArrays(); renderTasks(); renderRoutines(); });
       on("workSchedStartInput", "change", function (e) { workSchedule.start = e.target.value || "09:00"; localStorage.setItem(STORAGE_KEYS.workSchedule, JSON.stringify(workSchedule)); syncActiveModeArrays(); renderTasks(); renderRoutines(); });
       on("workSchedEndInput", "change", function (e) { workSchedule.end = e.target.value || "17:00"; localStorage.setItem(STORAGE_KEYS.workSchedule, JSON.stringify(workSchedule)); syncActiveModeArrays(); renderTasks(); renderRoutines(); });
+      document.querySelectorAll("#workDaysRow .day-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const day = Number(chip.dataset.day);
+          const idx = workSchedule.days.indexOf(day);
+          if (idx >= 0) workSchedule.days.splice(idx, 1); else workSchedule.days.push(day);
+          localStorage.setItem(STORAGE_KEYS.workSchedule, JSON.stringify(workSchedule));
+          renderWorkModeSettings(); syncActiveModeArrays(); renderTasks(); renderRoutines();
+        });
+      });
+      on("workModeBadge", "click", function () {
+        if (!isWorkMode) return;
+        clearTimeout(workPauseTimeout);
+        manualWorkOverride = false;
+        syncActiveModeArrays(); renderTasks(); renderRoutines();
+        showToast("Switched to Personal for 1 minute");
+        workPauseTimeout = setTimeout(function () {
+          manualWorkOverride = null;
+          if (syncActiveModeArrays()) {
+            renderTasks(); renderRoutines();
+            showToast(isWorkMode ? "Switched back to Work Mode" : "Personal Mode");
+          }
+        }, 60000);
+      });
       on("workModeManualBtn", "click", function () {
         clearTimeout(workPauseTimeout);
         manualWorkOverride = manualWorkOverride === null ? true : (manualWorkOverride ? false : null);
@@ -2053,6 +2039,13 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
         a.href = url; a.download = "kineta-backup-" + todayIso() + ".json"; a.click(); URL.revokeObjectURL(url);
       });
       on("importBackupBtn", "click", function () { document.getElementById("importBackupInput").click(); });
+      on("importMenuToggleBtn", "click", function () {
+        const menu = document.getElementById("importSyncMenu");
+        if (!menu) return;
+        const willOpen = menu.classList.contains("is-hidden");
+        menu.classList.toggle("is-hidden", !willOpen);
+        this.setAttribute("aria-expanded", String(willOpen));
+      });
       on("importBackupInput", "change", function (e) {
         const file = e.target.files && e.target.files[0]; if (!file) return;
         const reader = new FileReader();
@@ -2076,11 +2069,21 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
       });
       on("fullscreenBtn", "click", function () { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {}); else document.exitFullscreen().catch(function () {}); });
       on("fullscreenTopBtn", "click", function () { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {}); else document.exitFullscreen().catch(function () {}); });
+      document.addEventListener("fullscreenchange", function () {
+        const isFs = !!document.fullscreenElement;
+        document.querySelectorAll(".fullscreen-expand-icon").forEach(function (el) { el.classList.toggle("is-hidden", isFs); });
+        document.querySelectorAll(".fullscreen-collapse-icon").forEach(function (el) { el.classList.toggle("is-hidden", !isFs); });
+        const fsBtn = document.getElementById("fullscreenBtn");
+        if (fsBtn) fsBtn.textContent = isFs ? "Exit Full Screen" : "Full Screen";
+      });
       on("routineFreqSelect", "change", function (e) {
         const v = e.target.value;
         document.getElementById("routineWeekdaysWrap").classList.toggle("is-hidden", v !== "weekly");
         document.getElementById("routineMonthDayWrap").classList.toggle("is-hidden", v !== "monthly");
         document.getElementById("routineYearlyWrap").classList.toggle("is-hidden", v !== "yearly");
+      });
+      document.querySelectorAll("#routineWeekdays .day-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () { chip.classList.toggle("is-active"); });
       });
       on("routineMonthDayTrigger", "click", function () { document.getElementById("miniCalendarPopover").classList.toggle("is-hidden"); });
       on("miniCalCloseBtn", "click", function () { document.getElementById("miniCalendarPopover").classList.add("is-hidden"); });
