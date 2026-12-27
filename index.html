@@ -46,6 +46,69 @@
     html[data-mode="work"] #today-page .task-card.is-important {
       background: rgba(254, 242, 242, 0.88);
     }
+
+/* Contrast fix for icons/controls on inverted Important task cards */
+
+/* Dark mode: white card -> dark icons & borders */
+html[data-tone="dark"] .task-card.is-important .task-drag-handle,
+html[data-tone="dark"] .task-card.is-important .task-note {
+  color: rgba(15, 23, 42, 0.72);
+}
+
+html[data-tone="dark"] .task-card.is-important .task-check {
+  border-color: rgba(15, 23, 42, 0.55);
+  color: #0f172a;
+}
+
+html[data-tone="dark"] .task-card.is-important .task-working-btn,
+html[data-tone="dark"] .task-card.is-important .task-star-btn {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.28);
+  color: #0f172a;
+}
+
+html[data-tone="dark"] .task-card.is-important .task-working-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+html[data-tone="dark"] .task-card.is-important .task-star-btn.is-favorite {
+  background: rgba(15, 23, 42, 0.14);
+  border-color: rgba(15, 23, 42, 0.35);
+  color: #d97706;
+}
+
+/* Light mode: dark card -> white icons & borders */
+html[data-tone="light"] .task-card.is-important .task-drag-handle,
+html[data-tone="light"] .task-card.is-important .task-note {
+  color: rgba(248, 250, 252, 0.78);
+}
+
+html[data-tone="light"] .task-card.is-important .task-check {
+  border-color: rgba(248, 250, 252, 0.78);
+  color: #f8fafc;
+}
+
+html[data-tone="light"] .task-card.is-important .task-working-btn,
+html[data-tone="light"] .task-card.is-important .task-star-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #f8fafc;
+}
+
+html[data-tone="light"] .task-card.is-important .task-working-btn.is-active {
+  background: var(--accent);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #facc15;
+}
+    
     html[data-tone="light"][data-mode="work"] #today-page .task-card.is-important {
       background: rgba(95, 22, 26, 0.86);
     }
