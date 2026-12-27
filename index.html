@@ -1949,17 +1949,12 @@ html[data-tone="light"] .task-card.is-important .task-star-btn.is-favorite {
       }
 
       function openRoutinePage() {
-  document.getElementById("settings-drawer").classList.add("is-hidden");
-  document.getElementById("detail-drawer").classList.add("is-hidden");
-  document.getElementById("archive-page").classList.add("is-hidden");
-  document.getElementById("today-page").classList.add("is-hidden");
-  document.getElementById("routine-page").classList.remove("is-hidden");
-  const topActions = document.querySelector(".top-actions-fab");
-  if (topActions) topActions.classList.add("is-hidden"); // <-- Change remove to add
-  setArchiveTopIcon(false);
-  populateRoutineCalendar();
-  renderRoutines();
-}
+        ["settings-drawer", "detail-drawer", "archive-page", "today-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
+        document.getElementById("routine-page").classList.remove("is-hidden");
+        populateRoutineCalendar(); renderRoutines();
+      }
+      function closeRoutinePage() {
+        ["routine-page", "archive-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
         document.getElementById("today-page").classList.remove("is-hidden");
         document.querySelector(".top-actions-fab").classList.remove("is-hidden");
       }
