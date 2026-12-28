@@ -478,6 +478,10 @@
     .task-check.priority-high { border-color: var(--danger); }
     .task-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
     .task-title-input { width: 100%; border: none; outline: none; background: transparent; color: var(--text); font-size: 15px; font-weight: 500; padding: 0; white-space: normal; overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+    .task-context-menu { position: fixed; z-index: 110; min-width: 170px; padding: 6px; border: 1px solid var(--hairline-strong); border-radius: 14px; background: var(--bg-drawer); box-shadow: var(--shadow-glass); }
+    .task-context-menu button { display: block; width: 100%; text-align: left; padding: 11px 13px; border: 0; border-radius: 9px; background: transparent; color: var(--text); font-size: 14px; }
+    .task-context-menu button:hover { background: var(--bg-hover); }
+    .task-context-menu .delete-option { color: #ef4444; }
     .task-card.is-completed .task-title-input { text-decoration: line-through; opacity: 0.72; }
     .task-note { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .task-meta { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
@@ -2747,6 +2751,49 @@
         }
       }
 
+      let taskContextMenu = null;
+      function closeTaskContextMenu() {
+        if (taskContextMenu) taskContextMenu.remove();
+        taskContextMenu = null;
+      }
+      function showTaskContextMenu(task, x, y) {
+        closeTaskContextMenu();
+        const menu = document.createElement("div");
+        menu.className = "task-context-menu";
+        menu.setAttribute("role", "menu");
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "delete-option";
+        del.textContent = "Delete task";
+        del.setAttribute("role", "menuitem");
+        del.addEventListener("click", function (e) {
+          e.stopPropagation();
+          closeTaskContextMenu();
+          if (!window.confirm("Delete this task?")) return;
+          tasks = tasks.filter(function (t) { return t.id !== task.id; });
+          selectedTaskIds.delete(task.id);
+          saveTasks();
+          syncTaskReminderToWorker({ id: task.id, completed: true });
+          renderTasks();
+          showToast("Task deleted");
+        });
+        const cancel = document.createElement("button");
+        cancel.type = "button";
+        cancel.textContent = "Cancel";
+        cancel.addEventListener("click", closeTaskContextMenu);
+        menu.append(del, cancel);
+        document.body.appendChild(menu);
+        taskContextMenu = menu;
+        menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + "px";
+        menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + "px";
+        del.focus();
+      }
+      document.addEventListener("pointerdown", function (e) {
+        if (taskContextMenu && !taskContextMenu.contains(e.target)) closeTaskContextMenu();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeTaskContextMenu();
+      });
       function createTaskCard(task) {
         const wrap = document.createElement("div");
         wrap.className = "task-swipe-wrap";
@@ -2781,13 +2828,33 @@
         }
 
         let holdTimer = null;
-        body.addEventListener("pointerdown", function () {
-          holdTimer = setTimeout(function () { isSelectionMode = true; toggleTaskSelection(task.id); }, 480);
+        let longPressed = false;
+        let startX = 0, startY = 0;
+        body.addEventListener("pointerdown", function (e) {
+          if (e.button !== 0) return;
+          longPressed = false;
+          startX = e.clientX; startY = e.clientY;
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(function () {
+            longPressed = true;
+            showTaskContextMenu(task, startX, startY);
+          }, 550);
+        });
+        body.addEventListener("pointermove", function (e) {
+          if (Math.abs(e.clientX - startX) > 12 || Math.abs(e.clientY - startY) > 12) clearTimeout(holdTimer);
         });
         body.addEventListener("pointerup", function () { clearTimeout(holdTimer); });
+        body.addEventListener("pointercancel", function () { clearTimeout(holdTimer); });
         body.addEventListener("pointerleave", function () { clearTimeout(holdTimer); });
-        body.addEventListener("click", function () {
+        body.addEventListener("click", function (e) {
+          if (longPressed) { e.preventDefault(); longPressed = false; return; }
           if (isSelectionMode) toggleTaskSelection(task.id); else openDetailDrawer(task.id);
+        });
+        card.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+          clearTimeout(holdTimer);
+          longPressed = true;
+          showTaskContextMenu(task, e.clientX, e.clientY);
         });
 
         card.append(handle, check, body);
