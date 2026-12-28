@@ -785,6 +785,14 @@
       </div>
 
       <div>
+        <label class="field-label" for="drawerReminderInput">Reminder</label>
+        <div class="flex-row">
+          <input id="drawerReminderInput" type="datetime-local" class="text-input grow" />
+          <button id="drawerClearReminderBtn" type="button" class="pill-btn pill-btn-sm">Clear</button>
+        </div>
+      </div>
+
+      <div>
         <div class="drawer-header" style="margin-bottom:8px;">
           <span class="field-label" style="margin:0;">Subtasks</span>
           <button id="drawerAddSubtaskBtn" type="button" class="pill-btn pill-btn-sm">+ Add</button>
@@ -907,6 +915,16 @@
           <button id="saveSyncConfigBtn" type="button" class="pill-btn pill-btn-sm grow">Save Sync</button>
           <button id="syncNowBtn" type="button" class="pill-btn pill-btn-sm grow">Sync Now</button>
         </div>
+
+        <div style="height:1px;background:var(--hairline);margin:4px 0;"></div>
+
+        <span class="field-label" style="margin:0;">Push Reminders</span>
+        <div>
+          <label class="field-label" for="pushWorkerUrlInput">Push Worker URL</label>
+          <input id="pushWorkerUrlInput" type="url" class="text-input" placeholder="https://kineta-push.workers.dev" />
+        </div>
+        <button id="enablePushBtn" type="button" class="pill-btn pill-btn-sm" style="width:100%;">Enable Push Reminders</button>
+        <div id="pushStatusText" style="font-size:12px;color:var(--text-muted);text-align:center;">Not subscribed</div>
       </div>
     </div>
   </div>
@@ -1237,7 +1255,8 @@
         workerUrl: "",
         personalKey: "kineta-personal",
         workKey: "kineta-work",
-        token: ""
+        token: "",
+        pushWorkerUrl: ""
       };
       let syncMeta = {
         personalUpdatedAt: 0,
@@ -1667,10 +1686,111 @@
         const p = document.getElementById("syncKeyPersonalInput");
         const w = document.getElementById("syncKeyWorkInput");
         const t = document.getElementById("syncTokenInput");
+        const pushU = document.getElementById("pushWorkerUrlInput");
         if (u) u.value = syncConfig.workerUrl || "";
         if (p) p.value = syncConfig.personalKey || "kineta-personal";
         if (w) w.value = syncConfig.workKey || "kineta-work";
         if (t) t.value = syncConfig.token || "";
+        if (pushU) pushU.value = syncConfig.pushWorkerUrl || "";
+      }
+
+      function urlBase64ToUint8Array(base64String) {
+        const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+        const rawData = atob(base64);
+        const outputArray = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+        return outputArray;
+      }
+
+      function setPushStatus(text) {
+        const el = document.getElementById("pushStatusText");
+        if (el) el.textContent = text;
+      }
+
+      async function subscribeToPushReminders() {
+        const base = String((document.getElementById("pushWorkerUrlInput")?.value || syncConfig.pushWorkerUrl || "")).trim().replace(/\/+$/, "");
+        if (!base) {
+          showToast("Enter your Push Worker URL first");
+          return;
+        }
+        syncConfig.pushWorkerUrl = base;
+        saveSyncConfig();
+
+        if (!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+          setPushStatus("Push not supported on this browser");
+          showToast("Push not supported here");
+          return;
+        }
+
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+          setPushStatus("Notifications blocked");
+          showToast("Notification permission denied");
+          return;
+        }
+
+        try {
+          setPushStatus("Subscribing...");
+          const keyRes = await fetch(base + "/vapid-public-key", { headers: buildWorkerHeaders(false) });
+          if (!keyRes.ok) throw new Error("VAPID key " + keyRes.status);
+          const { publicKey } = await keyRes.json();
+
+          const reg = await navigator.serviceWorker.ready;
+          const subscription = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(publicKey)
+          });
+
+          const subRes = await fetch(base + "/subscribe", {
+            method: "POST",
+            headers: buildWorkerHeaders(true),
+            body: JSON.stringify({
+              userId: syncConfig.personalKey || "kineta-default",
+              subscription
+            })
+          });
+          if (!subRes.ok) throw new Error("Subscribe " + subRes.status);
+
+          setPushStatus("Subscribed & ready");
+          showToast("Push reminders enabled");
+        } catch (err) {
+          setPushStatus("Error: " + err.message);
+          showToast("Could not enable push");
+        }
+      }
+
+      async function syncTaskReminderToWorker(task) {
+        const base = String(syncConfig.pushWorkerUrl || "").trim().replace(/\/+$/, "");
+        if (!base || !task) return;
+        const userId = syncConfig.personalKey || "kineta-default";
+        try {
+          if (task.reminderAt && !task.completed) {
+            await fetch(base + "/reminders", {
+              method: "POST",
+              headers: buildWorkerHeaders(true),
+              body: JSON.stringify({
+                userId,
+                id: task.id,
+                title: task.title || "Task Reminder",
+                dueAt: Number(task.reminderAt)
+              })
+            });
+          } else {
+            await fetch(base + "/reminders?userId=" + encodeURIComponent(userId) + "&id=" + encodeURIComponent(task.id), {
+              method: "DELETE",
+              headers: buildWorkerHeaders(false)
+            });
+          }
+        } catch (e) {}
+      }
+
+      function formatForDateTimeLocal(ts) {
+        if (!ts) return "";
+        const d = new Date(Number(ts));
+        if (Number.isNaN(d.getTime())) return "";
+        const pad = (n) => String(n).padStart(2, "0");
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
       }
 
       function renderWorkModeSettings() {
@@ -1935,6 +2055,8 @@
         isDetailEditing = false;
         document.getElementById("drawerTitleInput").value = task.title || "";
         document.getElementById("drawerNoteInput").value = task.note || "";
+        const remInput = document.getElementById("drawerReminderInput");
+        if (remInput) remInput.value = formatForDateTimeLocal(task.reminderAt);
         document.getElementById("drawerRoutinePanel").classList.add("is-hidden");
         document.querySelectorAll("#drawerPriorityRow .priority-btn").forEach(function (btn) {
           btn.classList.toggle("is-active", btn.dataset.priority === (task.priority || "none"));
@@ -2055,31 +2177,32 @@
       on("drawerEditToggleBtn", "click", function () { isDetailEditing = !isDetailEditing; document.getElementById("drawerRoutinePanel").classList.toggle("is-hidden", !isDetailEditing); });
       on("drawerTitleInput", "input", function (e) { const t = tasks.find(function (x) { return x.id === selectedTaskId; }); if (t) { t.title = e.target.value; saveTasks(); renderTasks(); } });
       on("drawerNoteInput", "input", function (e) { const t = tasks.find(function (x) { return x.id === selectedTaskId; }); if (t) { t.note = e.target.value; saveTasks(); renderTasks(); } });
-      document.querySelectorAll("#drawerPriorityRow .priority-btn").forEach(function (btn) {
-        btn.onclick = function () {
-          const t = tasks.find(function (x) { return x.id === selectedTaskId; });
-          if (!t) return; t.priority = btn.dataset.priority;
-          document.querySelectorAll("#drawerPriorityRow .priority-btn").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
-          saveTasks(); renderTasks();
-        };
-      });
-      on("drawerAddSubtaskBtn", "click", function () {
+      on("drawerReminderInput", "change", function (e) {
         const t = tasks.find(function (x) { return x.id === selectedTaskId; });
-        if (!t) return; t.subtasks = t.subtasks || []; t.subtasks.push({ id: uid(), title: "", completed: false });
-        saveTasks(); renderDrawerSubtasks(t); renderTasks();
+        if (!t) return;
+        const ts = e.target.value ? new Date(e.target.value).getTime() : null;
+        t.reminderAt = ts && !Number.isNaN(ts) ? ts : null;
+        saveTasks();
+        syncTaskReminderToWorker(t);
+        showToast(t.reminderAt ? "Reminder set" : "Reminder cleared");
       });
-      on("drawerDeleteTaskBtn", "click", function () {
-        tasks = tasks.filter(function (x) { return x.id !== selectedTaskId; });
-        selectedTaskId = null; document.getElementById("detail-drawer").classList.add("is-hidden"); saveTasks(); renderTasks();
+      on("drawerClearReminderBtn", "click", function () {
+        const t = tasks.find(function (x) { return x.id === selectedTaskId; });
+        if (!t) return;
+        t.reminderAt = null;
+        const remInput = document.getElementById("drawerReminderInput");
+        if (remInput) remInput.value = "";
+        saveTasks();
+        syncTaskReminderToWorker(t);
+        showToast("Reminder cleared");
       });
-      on("deleteSelectedBtn", "click", function () { tasks = tasks.filter(function (x) { return !selectedTaskIds.has(x.id); }); selectedTaskIds.clear(); isSelectionMode = false; saveTasks(); renderTasks(); });
-      on("clearSelectionBtn", "click", function () { selectedTaskIds.clear(); isSelectionMode = false; renderTasks(); });
-      on("toggleWorkingOnBtn", "click", function () { showWorkingOn = !showWorkingOn; localStorage.setItem(STORAGE_KEYS.showWorkingOn, String(showWorkingOn)); updateWorkingOnButton(); renderTasks(); });
+      on("enablePushBtn", "click", subscribeToPushReminders);
       on("saveSyncConfigBtn", "click", function () {
         syncConfig.workerUrl = document.getElementById("syncWorkerUrlInput").value.trim();
         syncConfig.personalKey = document.getElementById("syncKeyPersonalInput").value.trim() || "kineta-personal";
         syncConfig.workKey = document.getElementById("syncKeyWorkInput").value.trim() || "kineta-work";
         syncConfig.token = document.getElementById("syncTokenInput").value;
+        syncConfig.pushWorkerUrl = document.getElementById("pushWorkerUrlInput").value.trim();
         saveSyncConfig();
         showToast("Sync settings saved");
         syncModeWithWorker(currentModePrefix(), true);
