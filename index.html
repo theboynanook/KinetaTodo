@@ -295,7 +295,63 @@
     }
     .settings-fab:hover { transform: scale(1.04); }
 
-    .text-area { min-height: 84px; resize: vertical; border-radius: 22px; }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .pill-btn:hover { background: var(--bg-hover); border-color: var(--hairline-strong); }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn-sm { padding: 6px 12px; font-size: 12px; }
+    .pill-btn-danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+    }
+    .pill-btn-danger:hover {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(239, 68, 68, 0.7);
+    }
+    html[data-tone="light"] .pill-btn-danger { color: #b91c1c; }
+
+    .field-label {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .text-input,
+    .select-input,
+    .text-area {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .text-input:focus,
+    .select-input:focus,
+    .text-area:focus {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+    }
+    .text-area { min-height: 84px; resize: vertical; border-radius: 7px; }
     .subtask-list { display: flex; flex-direction: column; gap: 8px; }
     .subtask-row {
       display: flex;
@@ -359,6 +415,14 @@
     }
     .task-swipe-wrap { position: relative; background: transparent; }
     .task-swipe-wrap + .task-swipe-wrap { border-top: 1px solid var(--hairline); }
+    .task-swipe-wrap:first-child .task-card {
+      border-top-left-radius: 7px;
+      border-top-right-radius: 7px;
+    }
+    .task-swipe-wrap:last-child .task-card {
+      border-bottom-left-radius: 7px;
+      border-bottom-right-radius: 7px;
+    }
     .task-card {
       position: relative;
       z-index: 1;
@@ -442,41 +506,295 @@
       transform: translateX(-50%);
       width: calc(100% - 32px);
       max-width: 688px;
-      margin: 0 0 calc(16px + env(safe-area-inset-bottom, 0px));
-      z-index: 55;
+      z-index: 30;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 10px 8px 16px;
-      background: #0f172a;
-      color: var(--text);
+      margin-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
       border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-glass);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
-      box-shadow: var(--shadow-glass);
     }
-    html[data-tone="light"] #today-page .quick-add { background: #ffffff; }
-    .quick-add-input { flex: 1 1 auto; min-width: 0; border: none; outline: none; background: transparent; color: var(--text); font-size: 15px; }
-    .quick-add-icon-btn, .quick-add-star {
-      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hairline);
-      background: var(--bg-input); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .quick-add-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      padding: 6px 2px;
     }
-    #quickAddPlusBtn { border: none; }
-    .quick-add-star.is-active { background: var(--bg-hover); border-color: var(--hairline-strong); }
+    .quick-add-input::placeholder { color: var(--text-muted); }
+    .quick-add-icon-btn,
+    .quick-add-star {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .quick-add-icon-btn:hover,
+    .quick-add-star:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+      border-color: var(--hairline-strong);
+    }
+    .quick-add-star.is-active {
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.55);
+      background: rgba(250, 204, 21, 0.14);
+    }
 
-    .pill-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 16px; border-radius: var(--radius-pill); border: 1px solid var(--hairline-strong);
-      background: var(--bg-input); color: var(--text); font-size: 14px; font-weight: 600;
+    /* Stylized native dropdowns & date/time pickers sitewide */
+    .select-input {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 40px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e2e8f0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .pill-btn-sm { padding: 6px 12px; font-size: 12px; }
-    .pill-btn-danger { color: #fecaca; background: rgba(239, 68, 68, 0.24); border-color: rgba(239, 68, 68, 0.45); }
-    #toggleWorkingOnBtn[aria-pressed="false"] { opacity: 0.52; }
+    html[data-tone="light"] .select-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    html[data-mode="work"] .select-input {
+      border-color: rgba(248, 113, 113, 0.32);
+    }
+    .select-input option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    html[data-tone="light"] .select-input option {
+      background: #ffffff;
+      color: #0f172a;
+    }
 
-    .field-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-    .text-input, .select-input, .text-area {
-      width: 100%; padding: 11px 16px; border-radius: var(--radius-pill);
-      border: 1px solid var(--hairline); background: var(--bg-input); color: var(--text); font-size: 14px; outline: none;
+    /* Sitewide glassmorphic time & date-time pickers */
+    input[type="time"],
+    input[type="datetime-local"] {
+      color-scheme: dark;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding-right: 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(2, 6, 23, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    html[data-tone="light"] input[type="time"],
+    html[data-tone="light"] input[type="datetime-local"] {
+      color-scheme: light;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    html[data-mode="work"] input[type="time"],
+    html[data-mode="work"] input[type="datetime-local"] {
+      border-color: rgba(248, 113, 113, 0.38);
+      background-color: rgba(52, 16, 22, 0.36);
+    }
+    html[data-tone="light"][data-mode="work"] input[type="time"],
+    html[data-tone="light"][data-mode="work"] input[type="datetime-local"] {
+      border-color: rgba(220, 38, 38, 0.3);
+      background-color: rgba(254, 226, 226, 0.52);
+    }
+    input[type="time"]::-webkit-datetime-edit-fields-wrapper,
+    input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    input[type="time"]::-webkit-datetime-edit-hour-field,
+    input[type="time"]::-webkit-datetime-edit-minute-field,
+    input[type="time"]::-webkit-datetime-edit-ampm-field,
+    input[type="datetime-local"]::-webkit-datetime-edit-hour-field,
+    input[type="datetime-local"]::-webkit-datetime-edit-minute-field,
+    input[type="datetime-local"]::-webkit-datetime-edit-ampm-field {
+      border-radius: 8px;
+      padding: 2px 5px;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+    input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+    input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+    input[type="datetime-local"]::-webkit-datetime-edit-hour-field:focus,
+    input[type="datetime-local"]::-webkit-datetime-edit-minute-field:focus,
+    input[type="datetime-local"]::-webkit-datetime-edit-ampm-field:focus {
+      background: var(--accent);
+      color: var(--accent-ink);
+      outline: none;
+    }
+    input[type="time"]::-webkit-calendar-picker-indicator,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 50%;
+      opacity: 0.85;
+      background-color: var(--bg-hover);
+      transition: opacity 140ms ease, background-color 140ms ease, transform 140ms ease;
+    }
+    input[type="time"]::-webkit-calendar-picker-indicator:hover,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+      background-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    /* Work Mode tint for the routine calendar popover & day chips */
+    html[data-mode="work"] .mini-calendar-popover {
+      background: rgba(40, 12, 18, 0.94);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    html[data-tone="light"][data-mode="work"] .mini-calendar-popover {
+      background: rgba(254, 242, 242, 0.96);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+    html[data-mode="work"] .work-mode-card {
+      background: rgba(52, 16, 22, 0.42);
+      border-color: rgba(248, 113, 113, 0.26);
+    }
+    html[data-tone="light"][data-mode="work"] .work-mode-card {
+      background: rgba(254, 226, 226, 0.48);
+      border-color: rgba(220, 38, 38, 0.22);
+    }
+
+    /* Large Calendar Page */
+    .cal-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--hairline);
+    }
+    .cal-mode-tab {
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .cal-mode-tab.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .cal-mode-tab.is-active[data-cal-mode="work"] {
+      background: rgba(239, 68, 68, 0.8);
+      color: #ffffff;
+    }
+    .cal-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cal-month-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .cal-weekdays-grid,
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cal-weekday-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+    .cal-day-cell {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: transform 120ms ease, background 140ms ease, border-color 140ms ease;
+      padding: 0;
+    }
+    .cal-day-cell:hover {
+      background: var(--bg-hover);
+      border-color: var(--hairline-strong);
+      transform: translateY(-1px);
+    }
+    .cal-day-cell.is-empty {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+    .cal-day-cell.is-today {
+      border-color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--text);
+    }
+    .cal-day-cell.is-selected-personal {
+      background: rgba(59, 130, 246, 0.45);
+      border-color: rgba(96, 165, 250, 0.85);
+      color: #ffffff;
+    }
+    .cal-day-cell.is-selected-work {
+      background: rgba(239, 68, 68, 0.55);
+      border-color: rgba(248, 113, 113, 0.9);
+      color: #ffffff;
+    }
+    .cal-day-dots {
+      display: flex;
+      gap: 3px;
+      height: 5px;
+    }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+    .cal-dot--personal { background: #60a5fa; }
+    .cal-dot--work { background: #f87171; }
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+    .cal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .routine-page { overflow-y: auto; gap: 14px; padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: 28px; z-index: 20; }
     #archive-page { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
@@ -488,15 +806,305 @@
     .weekday-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .day-chip { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hairline); background: var(--bg-input); font-size: 12px; font-weight: 700; }
     .day-chip.is-active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .cal-trigger-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); background: var(--bg-input); font-size: 14px; }
-    .mini-calendar-popover { margin-top: 8px; padding: 12px; border-radius: 22px; background: var(--bg-drawer); border: 1px solid var(--hairline-strong); }
-    .mini-calendar-header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-    .mini-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-    .mini-cal-day { aspect-ratio: 1; border-radius: 50%; border: none; background: transparent; font-size: 12px; }
-    .mini-cal-day.is-selected { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .cal-trigger-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); background: var(--bg-input); font-size: 14px; transition: border-color 150ms ease, background 150ms ease; }
+    .cal-trigger-btn:hover { background: var(--bg-hover); border-color: var(--hairline-strong); }
+    .mini-calendar-popover {
+      margin-top: 10px;
+      padding: 16px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      animation: miniCalPop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top center;
+    }
+    html[data-tone="light"] .mini-calendar-popover {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    @keyframes miniCalPop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .mini-calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mini-calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mini-cal-day {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 120ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .mini-cal-day:hover {
+      background: var(--bg-hover);
+      border-color: var(--hairline-strong);
+      transform: scale(1.08);
+    }
+    .mini-cal-day.is-selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: rgba(255, 255, 255, 0.32);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.12);
+      transform: scale(1.06);
+    }
+    html[data-tone="light"] .mini-cal-day.is-selected {
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Custom Due Date Dropdown Calendar */
+    .due-cal-popover {
+      position: relative;
+      z-index: 30;
+      margin-top: 10px;
+      padding: 16px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      animation: miniCalPop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    html[data-tone="light"] .due-cal-popover {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    html[data-mode="work"] .due-cal-popover {
+      background: rgba(40, 12, 18, 0.95);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    html[data-tone="light"][data-mode="work"] .due-cal-popover {
+      background: rgba(254, 242, 242, 0.97);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+    .due-cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .due-cal-month {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .due-cal-weekdays,
+    .due-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .due-cal-wd {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-bottom: 2px;
+    }
+    .due-cal-day {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 120ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .due-cal-day:hover {
+      background: var(--bg-hover);
+      border-color: var(--hairline-strong);
+      transform: scale(1.08);
+    }
+    .due-cal-day.is-empty {
+      background: transparent;
+      pointer-events: none;
+    }
+    .due-cal-day.is-today {
+      border-color: var(--hairline-strong);
+      box-shadow: inset 0 0 0 1px var(--text-muted);
+    }
+    .due-cal-day.is-selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: rgba(255, 255, 255, 0.32);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.12);
+      transform: scale(1.06);
+    }
+    .due-cal-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Custom Stylized Reminder Dropdown */
+    .custom-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .custom-select-menu {
+      margin-top: 8px;
+      padding: 6px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      animation: miniCalPop 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    html[data-tone="light"] .custom-select-menu {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+    }
+    html[data-mode="work"] .custom-select-menu {
+      background: rgba(40, 12, 18, 0.96);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    html[data-tone="light"][data-mode="work"] .custom-select-menu {
+      background: rgba(254, 242, 242, 0.98);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+    .custom-select-option {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .custom-select-option:hover {
+      background: var(--bg-hover);
+    }
+    .custom-select-option.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    /* Custom Glassmorphic Time Picker Popover */
+    .custom-time-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .custom-time-popover {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 120;
+      min-width: 176px;
+      padding: 10px;
+      border-radius: 22px;
+      background: #0f172a;
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      animation: miniCalPop 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top center;
+    }
+    html[data-tone="light"] .custom-time-popover {
+      background: #ffffff;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18);
+    }
+    html[data-mode="work"] .custom-time-popover {
+      background: #280c12;
+      border-color: rgba(248, 113, 113, 0.38);
+    }
+    html[data-tone="light"][data-mode="work"] .custom-time-popover {
+      background: #fef2f2;
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+    .custom-time-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      max-height: 190px;
+    }
+    .custom-time-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      max-height: 190px;
+      padding-right: 2px;
+      scrollbar-width: none;
+    }
+    .custom-time-col::-webkit-scrollbar { display: none; }
+    .custom-time-cell {
+      width: 100%;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .custom-time-cell:hover { background: var(--bg-hover); }
+    .custom-time-cell.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
 
     .drawer-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: flex-end; background: rgba(2, 6, 23, 0.45); backdrop-filter: blur(6px); }
-    .drawer-panel { width: min(100vw, 420px); height: 100%; overflow-y: auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; background: var(--bg-drawer); border-left: 1px solid var(--hairline-strong); }
+    .drawer-panel { width: min(100vw, 420px); height: 100%; overflow-y: auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; background: var(--bg-drawer); border-left: 1px solid var(--hairline-strong); transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .drawer-panel.is-swiping { transition: none; }
     .drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .drawer-title { margin: 0; font-size: 22px; font-weight: 600; }
     .detail-unboxed-title { width: 100%; border: none; outline: none; background: transparent; font-size: 22px; font-weight: 600; padding: 4px 0; }
@@ -509,8 +1117,6 @@
     .sound-theme-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .sound-theme-btn { padding: 8px 14px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); background: var(--bg-input); font-size: 13px; font-weight: 600; }
     .sound-theme-btn.is-active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .link-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-    .link-list a { color: #93c5fd; word-break: break-all; }
 
     #toast {
       position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -582,31 +1188,33 @@
   </div>
 
   <div class="top-actions-fab" role="group" aria-label="App actions">
-    <button id="archiveTopBtn" type="button" class="settings-fab" aria-label="Open Archive" title="Archive">
-      <svg class="archive-box-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="21 8 21 21 3 21 3 8"></polyline>
-        <rect x="1" y="3" width="22" height="5"></rect>
-        <line x1="10" y1="12" x2="14" y2="12"></line>
-      </svg>
-      <svg class="archive-home-icon is-hidden" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 10.5L12 3l9 7.5"></path>
-        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+    <button id="calendarTopBtn" type="button" class="settings-fab" aria-label="Open Calendar" title="Calendar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
       </svg>
     </button>
-
-    <button id="fullscreenTopBtn" type="button" class="settings-fab" aria-label="Enter full screen" title="Full screen">
-      <svg class="fullscreen-expand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+    <button id="fullscreenTopBtn" type="button" class="settings-fab" aria-label="Toggle Full Screen" title="Full Screen">
+      <svg class="fullscreen-expand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
       </svg>
-      <svg class="fullscreen-collapse-icon is-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+      <svg class="fullscreen-collapse-icon is-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <line x1="14" y1="10" x2="21" y2="3"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
       </svg>
     </button>
-
-    <button id="settingsBtn" type="button" class="settings-fab" aria-label="Open Settings">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="3"></circle>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    <button id="settingsBtn" type="button" class="settings-fab" aria-label="Open Menu" title="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
       </svg>
     </button>
   </div>
@@ -681,8 +1289,22 @@
       </div>
       <div class="row-2">
         <div>
-          <label class="field-label" for="routineFreqSelect">Frequency</label>
-          <select id="routineFreqSelect" class="select-input">
+          <label class="field-label" for="routineFreqTrigger">Repeat</label>
+          <div class="custom-select-wrap">
+            <button id="routineFreqTrigger" type="button" class="cal-trigger-btn" aria-expanded="false" aria-controls="routineFreqMenu">
+              <span id="routineFreqLabel">Daily</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.78;">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="routineFreqMenu" class="custom-select-menu is-hidden" role="listbox" aria-label="Repeat options">
+              <button type="button" class="custom-select-option is-active" data-value="daily">Daily</button>
+              <button type="button" class="custom-select-option" data-value="weekly">Weekly</button>
+              <button type="button" class="custom-select-option" data-value="monthly">Monthly</button>
+              <button type="button" class="custom-select-option" data-value="yearly">Yearly</button>
+            </div>
+          </div>
+          <select id="routineFreqSelect" class="is-hidden" aria-hidden="true" tabindex="-1">
             <option value="daily">Daily</option>
             <option value="weekly">Weekly</option>
             <option value="monthly">Monthly</option>
@@ -691,13 +1313,13 @@
         </div>
         <div id="routineMonthDayWrap" class="is-hidden">
           <label class="field-label" for="routineMonthDayTrigger">Day of Month</label>
-          <input id="routineMonthDayInput" type="hidden" value="1" />
-          <button id="routineMonthDayTrigger" type="button" class="cal-trigger-btn" aria-expanded="false" aria-controls="miniCalendarPopover">
+          <button id="routineMonthDayTrigger" type="button" class="cal-trigger-btn">
             <span id="routineMonthDayLabel">Day 1</span>
+            <span>&#9662;</span>
           </button>
-          <div id="miniCalendarPopover" class="mini-calendar-popover is-hidden" role="dialog" aria-label="Select day of month">
+          <div id="miniCalendarPopover" class="mini-calendar-popover is-hidden">
             <div class="mini-calendar-header">
-              <span>Pick Day (1–31)</span>
+              <span>Select Day</span>
               <button id="miniCalCloseBtn" type="button" class="pill-btn pill-btn-sm">Done</button>
             </div>
             <div id="miniCalendarGrid" class="mini-calendar-grid"></div>
@@ -733,8 +1355,13 @@
     </form>
 
     <div class="glass-card">
-      <div class="field-label" style="margin:0;">Active Routines</div>
+      <div class="field-label" style="margin:0;">Routines</div>
       <div id="routineList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="field-label" style="margin:0;">Repeats</div>
+      <div id="repeatTaskList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
   </section>
 
@@ -757,6 +1384,81 @@
     </div>
   </section>
 
+  <section id="calendar-page" class="app-page routine-page is-hidden" aria-label="Calendar">
+    <div class="drawer-header">
+      <div class="flex-row">
+        <button id="calendarBackBtn" type="button" class="archive-back-btn" aria-label="Back to Today" title="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <h2 class="drawer-title">Calendar</h2>
+      </div>
+      <button id="calendarClearModeBtn" type="button" class="pill-btn pill-btn-sm">Clear Month</button>
+    </div>
+
+    <div class="glass-card">
+      <div class="cal-mode-tabs" role="tablist" aria-label="Select mode to edit">
+        <button id="calTabPersonal" type="button" class="cal-mode-tab is-active" data-cal-mode="personal" role="tab" aria-selected="true">Personal Days</button>
+        <button id="calTabWork" type="button" class="cal-mode-tab" data-cal-mode="work" role="tab" aria-selected="false">Work Days</button>
+      </div>
+
+      <div class="cal-nav-row">
+        <button id="calPrevMonthBtn" type="button" class="pill-btn pill-btn-sm" aria-label="Previous month">&larr;</button>
+        <h3 id="calMonthTitle" class="cal-month-title">December 2026</h3>
+        <button id="calNextMonthBtn" type="button" class="pill-btn pill-btn-sm" aria-label="Next month">&rarr;</button>
+      </div>
+
+      <div class="cal-weekdays-grid" aria-hidden="true">
+        <div class="cal-weekday-label">Sun</div>
+        <div class="cal-weekday-label">Mon</div>
+        <div class="cal-weekday-label">Tue</div>
+        <div class="cal-weekday-label">Wed</div>
+        <div class="cal-weekday-label">Thu</div>
+        <div class="cal-weekday-label">Fri</div>
+        <div class="cal-weekday-label">Sat</div>
+      </div>
+
+      <div id="largeCalendarGrid" class="cal-days-grid"></div>
+
+      <div class="cal-legend">
+        <span class="cal-legend-item"><span class="cal-dot cal-dot--personal"></span>Personal</span>
+        <span class="cal-legend-item"><span class="cal-dot cal-dot--work"></span>Work Mode</span>
+      </div>
+    </div>
+
+    <form id="calQuickTaskForm" class="glass-card" autocomplete="off">
+      <div class="drawer-header" style="margin-bottom:2px;">
+        <span class="field-label" style="margin:0;">Add Task &amp; Due Date</span>
+        <span id="calSelectedDateBadge" class="meta-badge">Today</span>
+      </div>
+      <div>
+        <label class="field-label" for="calTaskTitleInput">Task Title</label>
+        <input id="calTaskTitleInput" type="text" class="text-input" placeholder="e.g., Dentist appointment" required />
+      </div>
+      <div class="row-2">
+        <div>
+          <label class="field-label" for="calTaskTimeInput">Due Time</label>
+          <input id="calTaskTimeInput" type="time" class="text-input" value="09:00" required />
+        </div>
+        <div>
+          <label class="field-label" for="calTaskReminderOffsetSelect">Reminder</label>
+          <select id="calTaskReminderOffsetSelect" class="select-input">
+            <option value="0">At due time</option>
+            <option value="5">5 min before</option>
+            <option value="15">15 min before</option>
+            <option value="30">30 min before</option>
+            <option value="60">1 hour before</option>
+            <option value="1440">1 day before</option>
+            <option value="none">No reminder</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="pill-btn" style="width:100%;">Add Task &amp; Set Due Date</button>
+    </form>
+  </section>
+
   <div id="detail-drawer" class="drawer-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Task Details">
     <div class="drawer-panel">
       <div class="drawer-header">
@@ -771,24 +1473,127 @@
 
       <div>
         <label class="field-label" for="drawerNoteInput">Notes</label>
-        <textarea id="drawerNoteInput" class="text-area" placeholder="Add details..."></textarea>
+        <textarea id="drawerNoteInput" class="text-area" placeholder="Add notes..."></textarea>
       </div>
 
       <div>
-        <span class="field-label">Priority</span>
-        <div class="priority-row" id="drawerPriorityRow">
-          <button type="button" class="priority-btn" data-priority="none">None</button>
-          <button type="button" class="priority-btn" data-priority="low">Low</button>
-          <button type="button" class="priority-btn" data-priority="medium">Med</button>
-          <button type="button" class="priority-btn" data-priority="high">High</button>
+        <label class="field-label" for="drawerDueTrigger">Due Date</label>
+        <div class="flex-row">
+          <button id="drawerDueTrigger" type="button" class="cal-trigger-btn grow" aria-expanded="false" aria-controls="drawerDuePopover">
+            <span id="drawerDueLabel">No due date</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.78;">
+              <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </button>
+          <button id="drawerClearReminderBtn" type="button" class="pill-btn pill-btn-sm">Clear</button>
+        </div>
+        <div id="drawerDuePopover" class="due-cal-popover is-hidden" role="dialog" aria-label="Select due date and time">
+          <div class="due-cal-nav">
+            <button id="dueCalPrevBtn" type="button" class="pill-btn pill-btn-sm" aria-label="Previous month">&larr;</button>
+            <span id="dueCalMonthTitle" class="due-cal-month">December 2026</span>
+            <button id="dueCalNextBtn" type="button" class="pill-btn pill-btn-sm" aria-label="Next month">&rarr;</button>
+          </div>
+          <div class="due-cal-weekdays" aria-hidden="true">
+            <div class="due-cal-wd">S</div>
+            <div class="due-cal-wd">M</div>
+            <div class="due-cal-wd">T</div>
+            <div class="due-cal-wd">W</div>
+            <div class="due-cal-wd">T</div>
+            <div class="due-cal-wd">F</div>
+            <div class="due-cal-wd">S</div>
+          </div>
+          <div id="dueCalGrid" class="due-cal-grid"></div>
+          <div class="due-cal-footer">
+            <input id="dueCalTimeInput" type="time" class="text-input grow" value="09:00" />
+            <button id="dueCalDoneBtn" type="button" class="pill-btn pill-btn-sm">Done</button>
+          </div>
         </div>
       </div>
 
       <div>
-        <label class="field-label" for="drawerReminderInput">Reminder</label>
-        <div class="flex-row">
-          <input id="drawerReminderInput" type="datetime-local" class="text-input grow" />
-          <button id="drawerClearReminderBtn" type="button" class="pill-btn pill-btn-sm">Clear</button>
+        <label class="field-label" for="drawerReminderTrigger">Remind Me</label>
+        <div class="custom-select-wrap">
+          <button id="drawerReminderTrigger" type="button" class="cal-trigger-btn" aria-expanded="false" aria-controls="drawerReminderMenu">
+            <span id="drawerReminderLabel">No reminder</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.78;">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="drawerReminderMenu" class="custom-select-menu is-hidden" role="listbox" aria-label="Remind Me options">
+            <button type="button" class="custom-select-option" data-value="none">No reminder</button>
+            <button type="button" class="custom-select-option" data-value="0">At due time</button>
+            <button type="button" class="custom-select-option" data-value="5">5 minutes before</button>
+            <button type="button" class="custom-select-option" data-value="15">15 minutes before</button>
+            <button type="button" class="custom-select-option" data-value="30">30 minutes before</button>
+            <button type="button" class="custom-select-option" data-value="60">1 hour before</button>
+            <button type="button" class="custom-select-option" data-value="1440">1 day before</button>
+          </div>
+        </div>
+        <select id="drawerReminderOffsetSelect" class="is-hidden" aria-hidden="true" tabindex="-1">
+          <option value="none">No reminder</option>
+          <option value="0">At due time</option>
+          <option value="5">5 minutes before</option>
+          <option value="15">15 minutes before</option>
+          <option value="30">30 minutes before</option>
+          <option value="60">1 hour before</option>
+          <option value="1440">1 day before</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="field-label" for="drawerRepeatTrigger">Repeat</label>
+        <div class="custom-select-wrap">
+          <button id="drawerRepeatTrigger" type="button" class="cal-trigger-btn" aria-expanded="false" aria-controls="drawerRepeatMenu">
+            <span id="drawerRepeatLabel">Does not repeat</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.78;">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="drawerRepeatMenu" class="custom-select-menu is-hidden" role="listbox" aria-label="Repeat options">
+            <button type="button" class="custom-select-option is-active" data-value="none">Does not repeat</button>
+            <button type="button" class="custom-select-option" data-value="daily">Every day</button>
+            <button type="button" class="custom-select-option" data-value="weekly">Weekly (days of week)</button>
+            <button type="button" class="custom-select-option" data-value="monthly">Every month</button>
+            <button type="button" class="custom-select-option" data-value="yearly">Every year</button>
+            <button type="button" class="custom-select-option" data-value="custom">Custom interval...</button>
+          </div>
+        </div>
+
+        <div id="drawerRepeatWeekdaysWrap" class="is-hidden" style="margin-top:10px;">
+          <span class="field-label">Days of Week</span>
+          <div class="weekday-row" id="drawerRepeatWeekdays">
+            <button type="button" class="day-chip" data-day="0">S</button>
+            <button type="button" class="day-chip" data-day="1">M</button>
+            <button type="button" class="day-chip" data-day="2">T</button>
+            <button type="button" class="day-chip" data-day="3">W</button>
+            <button type="button" class="day-chip" data-day="4">T</button>
+            <button type="button" class="day-chip" data-day="5">F</button>
+            <button type="button" class="day-chip" data-day="6">S</button>
+          </div>
+        </div>
+
+        <div id="drawerRepeatCustomWrap" class="is-hidden" style="margin-top:10px;">
+          <span class="field-label">Repeat Every</span>
+          <div class="flex-row" style="flex-wrap:nowrap;">
+            <input id="drawerRepeatIntervalInput" type="number" min="1" max="365" value="1" class="text-input" style="width:84px;text-align:center;" />
+            <div class="custom-select-wrap grow">
+              <button id="drawerRepeatUnitTrigger" type="button" class="cal-trigger-btn" aria-expanded="false" aria-controls="drawerRepeatUnitMenu">
+                <span id="drawerRepeatUnitLabel">day(s)</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.78;">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="drawerRepeatUnitMenu" class="custom-select-menu is-hidden" role="listbox" aria-label="Repeat unit">
+                <button type="button" class="custom-select-option is-active" data-value="days">day(s)</button>
+                <button type="button" class="custom-select-option" data-value="weeks">week(s)</button>
+                <button type="button" class="custom-select-option" data-value="months">month(s)</button>
+                <button type="button" class="custom-select-option" data-value="years">year(s)</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -813,15 +1618,17 @@
     </div>
   </div>
 
-  <div id="settings-drawer" class="drawer-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Settings">
+  <div id="settings-drawer" class="drawer-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Menu & Settings">
     <div class="drawer-panel">
       <div class="drawer-header">
-        <h2 class="drawer-title">Settings</h2>
+        <h2 class="drawer-title">Menu</h2>
         <button id="settingsCloseBtn" type="button" class="pill-btn pill-btn-sm">Done</button>
       </div>
 
-      <div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
         <button id="openRoutinesFromSettingsBtn" type="button" class="pill-btn" style="width:100%;">Routines</button>
+        <button id="openCalendarFromSettingsBtn" type="button" class="pill-btn" style="width:100%;">Calendar</button>
+        <button id="openArchiveFromSettingsBtn" type="button" class="pill-btn" style="width:100%;">Archive</button>
       </div>
 
       <div>
@@ -840,40 +1647,47 @@
         <div id="soundThemeGrid" class="sound-theme-grid"></div>
       </div>
 
-      <div>
-        <button id="toggleWorkingOnBtn" type="button" class="pill-btn" style="width:100%;" aria-pressed="true">Working On: Enabled</button>
-      </div>
-
       <div class="work-mode-card">
         <div class="drawer-header">
           <span class="field-label" style="margin:0;">Work Mode</span>
-          <button id="workModeManualBtn" type="button" class="pill-btn pill-btn-sm">Auto</button>
-        </div>
-        <label class="flex-row" style="justify-content:space-between;font-size:13px;cursor:pointer;">
-          <span>Auto-switch on schedule</span>
-          <input id="workModeEnabledInput" type="checkbox" style="width:18px;height:18px;accent-color:#ef4444;" />
-        </label>
-        <div class="row-2">
-          <div>
-            <label class="field-label" for="workSchedStartInput">Start</label>
-            <input id="workSchedStartInput" type="time" class="text-input" value="09:00" />
-          </div>
-          <div>
-            <label class="field-label" for="workSchedEndInput">End</label>
-            <input id="workSchedEndInput" type="time" class="text-input" value="17:00" />
+          <div class="flex-row" style="gap:6px;">
+            <button id="workModeManualBtn" type="button" class="pill-btn pill-btn-sm">Auto</button>
+            <button id="workModeGearBtn" type="button" class="pill-btn pill-btn-sm" aria-label="Work Mode Settings" aria-expanded="false" aria-controls="workModeSettingsBody" title="Work Mode Settings" style="padding:6px 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
           </div>
         </div>
-        <div>
-          <span class="field-label">Work Days</span>
-          <div class="weekday-row" id="workDaysRow">
-            <button type="button" class="day-chip" data-day="0">S</button>
-            <button type="button" class="day-chip" data-day="1">M</button>
-            <button type="button" class="day-chip" data-day="2">T</button>
-            <button type="button" class="day-chip" data-day="3">W</button>
-            <button type="button" class="day-chip" data-day="4">T</button>
-            <button type="button" class="day-chip" data-day="5">F</button>
-            <button type="button" class="day-chip" data-day="6">S</button>
+        <div id="workModeSettingsBody" class="is-hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <label class="flex-row" style="justify-content:space-between;font-size:13px;cursor:pointer;">
+            <span>Auto-switch on schedule</span>
+            <input id="workModeEnabledInput" type="checkbox" style="width:18px;height:18px;accent-color:#ef4444;" />
+          </label>
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="workSchedStartInput">Start</label>
+              <input id="workSchedStartInput" type="time" class="text-input" value="09:00" />
+            </div>
+            <div>
+              <label class="field-label" for="workSchedEndInput">End</label>
+              <input id="workSchedEndInput" type="time" class="text-input" value="17:00" />
+            </div>
           </div>
+          <div>
+            <span class="field-label">Work Days</span>
+            <div class="weekday-row" id="workDaysRow">
+              <button type="button" class="day-chip" data-day="0">S</button>
+              <button type="button" class="day-chip" data-day="1">M</button>
+              <button type="button" class="day-chip" data-day="2">T</button>
+              <button type="button" class="day-chip" data-day="3">W</button>
+              <button type="button" class="day-chip" data-day="4">T</button>
+              <button type="button" class="day-chip" data-day="5">F</button>
+              <button type="button" class="day-chip" data-day="6">S</button>
+            </div>
+          </div>
+          <button id="openWorkCalendarBtn" type="button" class="pill-btn pill-btn-sm" style="width:100%;">Select Specific Work Dates</button>
         </div>
       </div>
 
@@ -941,6 +1755,7 @@
         workTasks: "kineta.workTasks.v1",
         workRoutines: "kineta.workRoutines.v1",
         workSchedule: "kineta.workSchedule.v1",
+        calendarDays: "kineta.calendarDays.v1",
         accent: "kineta.accent.v1",
         soundTheme: "kineta.soundTheme.v1",
         showWorkingOn: "kineta.showWorkingOn.v1",
@@ -1245,6 +2060,11 @@
       let workTasks = [];
       let workRoutines = [];
       let workSchedule = { enabled: false, start: "09:00", end: "17:00", days: [1, 2, 3, 4, 5] };
+      let calendarDays = { personal: [], work: [] };
+      let activeCalMode = "personal";
+      let calViewYear = new Date().getFullYear();
+      let calViewMonth = new Date().getMonth();
+      let calFocusedDate = todayIso();
       let manualWorkOverride = null;
       let workPauseTimeout = null;
       let isWorkMode = false;
@@ -1268,6 +2088,9 @@
       let selectedTaskIds = new Set();
       let isSelectionMode = false;
       let selectedTaskId = null;
+      let dueCalYear = new Date().getFullYear();
+      let dueCalMonth = new Date().getMonth();
+      let dueCalSelectedIso = todayIso();
       let isDetailEditing = false;
       let quickAddImportant = false;
       let toastTimer = null;
@@ -1403,24 +2226,6 @@
           }
         } catch (e) {}
       }
-      function playAddChime() {
-        if (activeSoundTheme === "muted") return;
-        try {
-          const ctx = getAudioContext();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = activeSoundTheme === "retro" ? "square" : "sine";
-          osc.frequency.setValueAtTime(392.0, now);
-          osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.08);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.1, now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.2);
-        } catch (e) {}
-      }
 
       function loadState() {
         try {
@@ -1455,14 +2260,23 @@
               };
             }
           }
+          const rawCalDays = localStorage.getItem(STORAGE_KEYS.calendarDays);
+          if (rawCalDays) {
+            const parsed = JSON.parse(rawCalDays);
+            if (parsed && typeof parsed === "object") {
+              calendarDays = {
+                personal: Array.isArray(parsed.personal) ? parsed.personal : [],
+                work: Array.isArray(parsed.work) ? parsed.work : []
+              };
+            }
+          }
           const rawSyncCfg = localStorage.getItem(STORAGE_KEYS.syncConfig);
           if (rawSyncCfg) syncConfig = { ...syncConfig, ...(JSON.parse(rawSyncCfg) || {}) };
           const rawSyncMeta = localStorage.getItem(STORAGE_KEYS.syncMeta);
           if (rawSyncMeta) syncMeta = { ...syncMeta, ...(JSON.parse(rawSyncMeta) || {}) };
           const savedSound = localStorage.getItem(STORAGE_KEYS.soundTheme);
           if (savedSound) activeSoundTheme = savedSound;
-          const savedWorkingOn = localStorage.getItem(STORAGE_KEYS.showWorkingOn);
-          if (savedWorkingOn !== null) showWorkingOn = savedWorkingOn === "true";
+          showWorkingOn = true;
           const rawBg = localStorage.getItem(STORAGE_KEYS.bg);
           if (rawBg) {
             const parsed = JSON.parse(rawBg);
@@ -1898,12 +2712,6 @@
         const el = document.getElementById("headerDate");
         if (el) el.textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
       }
-      function updateWorkingOnButton() {
-        const btn = document.getElementById("toggleWorkingOnBtn");
-        if (!btn) return;
-        btn.setAttribute("aria-pressed", showWorkingOn ? "true" : "false");
-        btn.textContent = showWorkingOn ? "Working On: Enabled" : "Working On: Disabled";
-      }
       function updateSelectionBar() {
         const bar = document.getElementById("selectionBar");
         const countEl = document.getElementById("selectionCount");
@@ -1975,8 +2783,14 @@
           const starBtn = document.createElement("button");
           starBtn.type = "button";
           starBtn.className = "task-star-btn" + (task.important ? " is-favorite" : "");
-          starBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="' + (task.important ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-          starBtn.addEventListener("click", function (e) { e.stopPropagation(); task.important = !task.important; saveTasks(); renderTasks(); });
+          starBtn.setAttribute("aria-label", task.important ? "Remove from important" : "Mark as important");
+          starBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="' + (task.important ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+          starBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            task.important = !task.important;
+            saveTasks();
+            renderTasks();
+          });
           card.appendChild(starBtn);
         }
 
@@ -1984,158 +2798,574 @@
         return wrap;
       }
 
-      function toggleTaskSelection(id) {
-        if (selectedTaskIds.has(id)) selectedTaskIds.delete(id); else selectedTaskIds.add(id);
-        updateSelectionBar(); renderTasks();
+      function toggleTaskSelection(taskId) {
+        if (selectedTaskIds.has(taskId)) selectedTaskIds.delete(taskId);
+        else selectedTaskIds.add(taskId);
+        if (selectedTaskIds.size === 0) isSelectionMode = false;
+        updateSelectionBar();
+        renderTasks();
       }
 
       function renderTasks() {
-        const importantSection = document.getElementById("importantSection");
         const importantList = document.getElementById("importantList");
-        const workingOnSection = document.getElementById("workingOnSection");
         const workingOnList = document.getElementById("workingOnList");
-        const todaySection = document.getElementById("todayTasksSection");
         const taskList = document.getElementById("taskList");
+        const importantSec = document.getElementById("importantSection");
+        const workingOnSec = document.getElementById("workingOnSection");
+        const todaySec = document.getElementById("todayTasksSection");
         const emptyState = document.getElementById("emptyState");
-
-        const importantTasks = tasks.filter(function (t) { return !t.completed && t.important; });
-        const workingTasks = showWorkingOn ? tasks.filter(function (t) { return !t.completed && !t.important && t.workingOn; }) : [];
-        const regularTasks = tasks.filter(function (t) { return !t.completed && !t.important && (!showWorkingOn || !t.workingOn); });
-        const completedTasks = tasks.filter(function (t) { return t.completed; });
+        if (!importantList || !workingOnList || !taskList) return;
 
         importantList.innerHTML = "";
-        importantTasks.forEach(function (t) { importantList.appendChild(createTaskCard(t)); });
-        importantSection.classList.toggle("is-hidden", importantTasks.length === 0);
-
         workingOnList.innerHTML = "";
-        workingTasks.forEach(function (t) { workingOnList.appendChild(createTaskCard(t)); });
-        workingOnSection.classList.toggle("is-hidden", workingTasks.length === 0);
-
         taskList.innerHTML = "";
-        regularTasks.forEach(function (t) { taskList.appendChild(createTaskCard(t)); });
-        todaySection.classList.toggle("is-hidden", regularTasks.length === 0);
 
-        emptyState.classList.toggle("is-hidden", importantTasks.length + workingTasks.length + regularTasks.length > 0);
-        document.getElementById("archiveTitle").textContent = "Archive (" + completedTasks.length + ")";
-        if (!document.getElementById("archive-page").classList.contains("is-hidden")) renderArchive();
+        const active = tasks.filter(function (t) { return !t.completed; });
+        const importantItems = active.filter(function (t) { return !!t.important; });
+        const workingItems = active.filter(function (t) { return !t.important && !!t.workingOn && showWorkingOn; });
+        const regularItems = active.filter(function (t) { return !t.important && !(t.workingOn && showWorkingOn); });
+
+        importantItems.forEach(function (t) { importantList.appendChild(createTaskCard(t)); });
+        workingItems.forEach(function (t) { workingOnList.appendChild(createTaskCard(t)); });
+        regularItems.forEach(function (t) { taskList.appendChild(createTaskCard(t)); });
+
+        if (importantSec) importantSec.classList.toggle("is-hidden", importantItems.length === 0);
+        if (workingOnSec) workingOnSec.classList.toggle("is-hidden", workingItems.length === 0);
+        if (todaySec) todaySec.classList.toggle("is-hidden", regularItems.length === 0);
+        if (emptyState) emptyState.classList.toggle("is-hidden", active.length > 0);
         updateSelectionBar();
       }
 
       function renderArchive() {
         const list = document.getElementById("archiveList");
+        const titleEl = document.getElementById("archiveTitle");
         const clearBtn = document.getElementById("clearArchivePageBtn");
+        const completed = tasks.filter(function (t) { return !!t.completed; });
+        if (titleEl) titleEl.textContent = "Archive (" + completed.length + ")";
+        if (clearBtn) clearBtn.textContent = isClearArchiveConfirming ? "Confirm clear?" : "Clear all";
+        if (!list) return;
         list.innerHTML = "";
-        const completedTasks = tasks.filter(function (t) { return t.completed; });
-        if (!completedTasks.length) isClearArchiveConfirming = false;
-        clearBtn.classList.toggle("is-hidden", !completedTasks.length);
-        clearBtn.textContent = isClearArchiveConfirming ? "Are you sure?" : "Clear all";
-        if (!completedTasks.length) {
-          list.innerHTML = '<div class="empty-state">No archived tasks yet.</div>';
+        if (!completed.length) {
+          list.innerHTML = '<div class="empty-state" style="padding:18px 8px;">No completed tasks yet.</div>';
           return;
         }
-        completedTasks.forEach(function (task) {
+        completed.forEach(function (t) {
           const item = document.createElement("div");
           item.className = "routine-item";
-          item.innerHTML = '<div class="grow"><div style="font-weight:600;font-size:14px;text-decoration:line-through;opacity:0.8;">' + (task.title || "Untitled") + '</div></div>';
+          const info = document.createElement("div");
+          info.className = "grow";
+          info.innerHTML = '<div style="font-weight:600;font-size:14px;text-decoration:line-through;opacity:0.75;">' + (t.title || "Untitled") + '</div>' +
+            (t.note ? '<div style="font-size:12px;color:var(--text-muted);">' + t.note + '</div>' : "");
           const restoreBtn = document.createElement("button");
-          restoreBtn.type = "button"; restoreBtn.className = "pill-btn pill-btn-sm"; restoreBtn.textContent = "Restore";
-          restoreBtn.onclick = function () { task.completed = false; saveTasks(); renderTasks(); renderArchive(); };
-          const delBtn = document.createElement("button");
-          delBtn.type = "button"; delBtn.className = "pill-btn pill-btn-sm pill-btn-danger"; delBtn.textContent = "Delete";
-          delBtn.onclick = function () { tasks = tasks.filter(function (t) { return t.id !== task.id; }); saveTasks(); renderTasks(); renderArchive(); };
-          item.append(restoreBtn, delBtn);
+          restoreBtn.type = "button";
+          restoreBtn.className = "pill-btn pill-btn-sm";
+          restoreBtn.textContent = "Restore";
+          restoreBtn.addEventListener("click", function () {
+            t.completed = false;
+            saveTasks();
+            renderTasks();
+            renderArchive();
+          });
+          item.append(info, restoreBtn);
           list.appendChild(item);
+        });
+      }
+
+      function formatTaskRepeatSummary(rep) {
+        if (!rep || !rep.type || rep.type === "none") return "";
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        if (rep.type === "daily") return "Every day";
+        if (rep.type === "monthly") return "Every month";
+        if (rep.type === "yearly") return "Every year";
+        if (rep.type === "weekly") {
+          const days = Array.isArray(rep.days) ? rep.days.slice().sort(function (a, b) { return a - b; }) : [];
+          if (!days.length) return "Weekly";
+          return "Weekly · " + days.map(function (d) { return dayNames[d] || ""; }).filter(Boolean).join(", ");
+        }
+        if (rep.type === "custom") {
+          return "Every " + (rep.interval || 1) + " " + (REPEAT_UNIT_LABELS[rep.unit || "days"] || "day(s)");
+        }
+        return rep.type;
+      }
+
+      const REMINDER_OFFSET_LABELS = {
+        "none": "No reminder",
+        "0": "At due time",
+        "5": "5 minutes before",
+        "15": "15 minutes before",
+        "30": "30 minutes before",
+        "60": "1 hour before",
+        "1440": "1 day before"
+      };
+
+      const REPEAT_UNIT_LABELS = {
+        "days": "day(s)",
+        "weeks": "week(s)",
+        "months": "month(s)",
+        "years": "year(s)"
+      };
+
+      function computeReminderAtFromDue(dueAt, offsetVal) {
+        if (!dueAt || offsetVal === "none" || offsetVal === undefined || offsetVal === null || offsetVal === "") {
+          return null;
+        }
+        const mins = Number(offsetVal);
+        if (Number.isNaN(mins)) return null;
+        return Number(dueAt) - mins * 60000;
+      }
+
+      function syncReminderDropdownUI(value) {
+        const key = value === undefined || value === null ? "none" : String(value);
+        const lbl = document.getElementById("drawerReminderLabel");
+        if (lbl) lbl.textContent = REMINDER_OFFSET_LABELS[key] || "No reminder";
+        document.querySelectorAll("#drawerReminderMenu .custom-select-option").forEach(function (opt) {
+          opt.classList.toggle("is-active", opt.dataset.value === key);
+        });
+      }
+
+      function updateDrawerDueLabel(dueAt) {
+        const lbl = document.getElementById("drawerDueLabel");
+        if (!lbl) return;
+        if (!dueAt) {
+          lbl.textContent = "No due date";
+          return;
+        }
+        const d = new Date(Number(dueAt));
+        if (Number.isNaN(d.getTime())) {
+          lbl.textContent = "No due date";
+          return;
+        }
+        lbl.textContent = d.toLocaleString(undefined, {
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit"
+        });
+      }
+
+      function applyDueFromPicker(dateStr) {
+        const task = tasks.find(function (x) { return x.id === selectedTaskId; });
+        if (!task) return;
+        const timeInput = document.getElementById("dueCalTimeInput");
+        const timeVal = (timeInput && timeInput.value) ? timeInput.value : "09:00";
+        const [y, m, d] = String(dateStr || todayIso()).split("-").map(Number);
+        const [hh, mm] = timeVal.split(":").map(Number);
+        const dt = new Date(y, (m || 1) - 1, d || 1, hh || 0, mm || 0, 0, 0);
+        if (Number.isNaN(dt.getTime())) return;
+        task.dueAt = dt.getTime();
+        const offsetSel = document.getElementById("drawerReminderOffsetSelect");
+        const offsetVal = offsetSel ? offsetSel.value : (task.reminderOffset ?? "none");
+        task.reminderAt = computeReminderAtFromDue(task.dueAt, offsetVal);
+        updateDrawerDueLabel(task.dueAt);
+        saveTasks();
+        syncTaskReminderToWorker(task);
+      }
+
+      function renderDueDropdownCalendar() {
+        const titleEl = document.getElementById("dueCalMonthTitle");
+        const grid = document.getElementById("dueCalGrid");
+        if (!titleEl || !grid) return;
+
+        titleEl.textContent = MONTHS[dueCalMonth] + " " + dueCalYear;
+        grid.innerHTML = "";
+
+        const firstDay = new Date(dueCalYear, dueCalMonth, 1).getDay();
+        const daysInMonth = new Date(dueCalYear, dueCalMonth + 1, 0).getDate();
+        const todayStr = todayIso();
+
+        for (let i = 0; i < firstDay; i++) {
+          const empty = document.createElement("div");
+          empty.className = "due-cal-day is-empty";
+          grid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = dueCalYear + "-" + String(dueCalMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "due-cal-day" +
+            (iso === todayStr ? " is-today" : "") +
+            (iso === dueCalSelectedIso ? " is-selected" : "");
+          btn.textContent = String(d);
+          btn.addEventListener("click", function () {
+            dueCalSelectedIso = iso;
+            applyDueFromPicker(iso);
+            renderDueDropdownCalendar();
+            showToast("Due date updated");
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function ensureTaskRepeatObj(task) {
+        if (!task.repeat || typeof task.repeat !== "object") {
+          task.repeat = { type: "none", days: [], interval: 1, unit: "days" };
+        }
+        return task.repeat;
+      }
+
+      function syncTaskRepeatUI(task) {
+        const rep = ensureTaskRepeatObj(task);
+        const type = rep.type || "none";
+        const lbl = document.getElementById("drawerRepeatLabel");
+        const menu = document.getElementById("drawerRepeatMenu");
+        const trig = document.getElementById("drawerRepeatTrigger");
+
+        const labels = {
+          none: "Does not repeat",
+          daily: "Every day",
+          weekly: "Weekly (days of week)",
+          monthly: "Every month",
+          yearly: "Every year",
+          custom: "Every " + (rep.interval || 1) + " " + (REPEAT_UNIT_LABELS[rep.unit || "days"] || "day(s)")
+        };
+        if (lbl) lbl.textContent = labels[type] || "Does not repeat";
+
+        document.querySelectorAll("#drawerRepeatMenu .custom-select-option").forEach(function (opt) {
+          opt.classList.toggle("is-active", opt.dataset.value === type);
+        });
+        if (menu) menu.classList.add("is-hidden");
+        if (trig) trig.setAttribute("aria-expanded", "false");
+
+        const weekdaysWrap = document.getElementById("drawerRepeatWeekdaysWrap");
+        const customWrap = document.getElementById("drawerRepeatCustomWrap");
+        if (weekdaysWrap) weekdaysWrap.classList.toggle("is-hidden", type !== "weekly");
+        if (customWrap) customWrap.classList.toggle("is-hidden", type !== "custom");
+
+        const days = Array.isArray(rep.days) ? rep.days : [];
+        document.querySelectorAll("#drawerRepeatWeekdays .day-chip").forEach(function (chip) {
+          chip.classList.toggle("is-active", days.includes(Number(chip.dataset.day)));
+        });
+
+        const intervalInput = document.getElementById("drawerRepeatIntervalInput");
+        if (intervalInput) intervalInput.value = String(rep.interval || 1);
+
+        const unit = rep.unit || "days";
+        const unitLabel = document.getElementById("drawerRepeatUnitLabel");
+        if (unitLabel) unitLabel.textContent = REPEAT_UNIT_LABELS[unit] || "day(s)";
+        document.querySelectorAll("#drawerRepeatUnitMenu .custom-select-option").forEach(function (opt) {
+          opt.classList.toggle("is-active", opt.dataset.value === unit);
+        });
+      }
+
+      function renderDrawerSubtasks(task) {
+        const list = document.getElementById("drawerSubtaskList");
+        if (!list || !task) return;
+        list.innerHTML = "";
+        const subs = Array.isArray(task.subtasks) ? task.subtasks : [];
+
+        subs.forEach(function (sub) {
+          const row = document.createElement("div");
+          row.className = "subtask-row";
+
+          const check = document.createElement("button");
+          check.type = "button";
+          check.className = "subtask-check" + (sub.completed ? " is-checked" : "");
+          check.setAttribute("aria-label", "Toggle subtask");
+          check.innerHTML = sub.completed
+            ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+            : "";
+          check.addEventListener("click", function () {
+            sub.completed = !sub.completed;
+            saveTasks();
+            renderDrawerSubtasks(task);
+          });
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "subtask-text" + (sub.completed ? " is-done" : "");
+          input.value = sub.title || "";
+          input.placeholder = "Subtask...";
+          input.addEventListener("input", function (e) {
+            sub.title = e.target.value;
+            saveTasks();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "pill-btn pill-btn-sm";
+          delBtn.textContent = "×";
+          delBtn.setAttribute("aria-label", "Delete subtask");
+          delBtn.addEventListener("click", function () {
+            task.subtasks = subs.filter(function (s) { return s.id !== sub.id; });
+            saveTasks();
+            renderDrawerSubtasks(task);
+          });
+
+          row.append(check, input, delBtn);
+          list.appendChild(row);
         });
       }
 
       function openDetailDrawer(taskId) {
         const task = tasks.find(function (t) { return t.id === taskId; });
         if (!task) return;
+
         selectedTaskId = task.id;
         isDetailEditing = false;
-        document.getElementById("drawerTitleInput").value = task.title || "";
-        document.getElementById("drawerNoteInput").value = task.note || "";
-        const remInput = document.getElementById("drawerReminderInput");
-        if (remInput) remInput.value = formatForDateTimeLocal(task.reminderAt);
-        document.getElementById("drawerRoutinePanel").classList.add("is-hidden");
-        document.querySelectorAll("#drawerPriorityRow .priority-btn").forEach(function (btn) {
-          btn.classList.toggle("is-active", btn.dataset.priority === (task.priority || "none"));
-        });
-        renderDrawerSubtasks(task);
-        document.getElementById("detail-drawer").classList.remove("is-hidden");
-      }
 
-      function renderDrawerSubtasks(task) {
-        const list = document.getElementById("drawerSubtaskList");
-        list.innerHTML = "";
-        (task.subtasks || []).forEach(function (sub, idx) {
-          const row = document.createElement("div"); row.className = "subtask-row";
-          const check = document.createElement("button");
-          check.type = "button"; check.className = "subtask-check" + (sub.completed ? " is-checked" : "");
-          check.onclick = function () { sub.completed = !sub.completed; saveTasks(); renderDrawerSubtasks(task); renderTasks(); };
-          const input = document.createElement("input");
-          input.type = "text"; input.className = "subtask-text" + (sub.completed ? " is-done" : ""); input.value = sub.title || "";
-          input.oninput = function (e) { sub.title = e.target.value; saveTasks(); renderTasks(); };
-          const del = document.createElement("button");
-          del.type = "button"; del.className = "pill-btn pill-btn-sm"; del.textContent = "×";
-          del.onclick = function () { task.subtasks.splice(idx, 1); saveTasks(); renderDrawerSubtasks(task); renderTasks(); };
-          row.append(check, input, del); list.appendChild(row);
-        });
+        const panel = document.getElementById("drawerRoutinePanel");
+        if (panel) panel.classList.add("is-hidden");
+
+        const titleInput = document.getElementById("drawerTitleInput");
+        if (titleInput) titleInput.value = task.title || "";
+
+        const noteInput = document.getElementById("drawerNoteInput");
+        if (noteInput) noteInput.value = task.note || "";
+
+        const dueTs = task.dueAt || task.reminderAt || null;
+        updateDrawerDueLabel(dueTs);
+
+        const timeInput = document.getElementById("dueCalTimeInput");
+        if (dueTs) {
+          const d = new Date(Number(dueTs));
+          if (!Number.isNaN(d.getTime())) {
+            dueCalYear = d.getFullYear();
+            dueCalMonth = d.getMonth();
+            dueCalSelectedIso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+            if (timeInput) {
+              timeInput.value = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+              timeInput.dispatchEvent(new Event("change"));
+            }
+          }
+        } else {
+          const now = new Date();
+          dueCalYear = now.getFullYear();
+          dueCalMonth = now.getMonth();
+          dueCalSelectedIso = todayIso();
+          if (timeInput) {
+            timeInput.value = "09:00";
+            timeInput.dispatchEvent(new Event("change"));
+          }
+        }
+
+        const duePop = document.getElementById("drawerDuePopover");
+        const dueTrig = document.getElementById("drawerDueTrigger");
+        if (duePop) duePop.classList.add("is-hidden");
+        if (dueTrig) dueTrig.setAttribute("aria-expanded", "false");
+
+        const offsetVal = task.reminderOffset !== undefined ? String(task.reminderOffset) : (task.reminderAt ? "0" : "none");
+        const offsetSel = document.getElementById("drawerReminderOffsetSelect");
+        if (offsetSel) offsetSel.value = offsetVal;
+        syncReminderDropdownUI(offsetVal);
+
+        const remMenu = document.getElementById("drawerReminderMenu");
+        const remTrig = document.getElementById("drawerReminderTrigger");
+        if (remMenu) remMenu.classList.add("is-hidden");
+        if (remTrig) remTrig.setAttribute("aria-expanded", "false");
+
+        syncTaskRepeatUI(task);
+        renderDrawerSubtasks(task);
+
+        const drawer = document.getElementById("detail-drawer");
+        if (drawer) drawer.classList.remove("is-hidden");
       }
 
       function renderRoutines() {
         const list = document.getElementById("routineList");
+        const repeatList = document.getElementById("repeatTaskList");
+        if (!list) return;
         list.innerHTML = "";
-        if (!routines.length) { list.innerHTML = '<div class="empty-state">No active routines yet.</div>'; return; }
-        routines.forEach(function (r) {
-          const item = document.createElement("div"); item.className = "routine-item";
-          item.innerHTML = '<div class="grow"><div style="font-weight:600;font-size:14px;">' + r.title + '</div><div style="font-size:12px;color:var(--text-muted);">' + r.freq + '</div></div>';
-          const addBtn = document.createElement("button");
-          addBtn.type = "button"; addBtn.className = "pill-btn pill-btn-sm"; addBtn.textContent = "Add to Today";
-          addBtn.onclick = function () {
-            tasks.unshift({ id: uid(), title: r.title, note: r.note || "", completed: false, important: false, workingOn: false, priority: "none", subtasks: [], routineId: r.id });
-            saveTasks(); renderTasks(); showToast("Added to Today");
-          };
-          const delBtn = document.createElement("button");
-          delBtn.type = "button"; delBtn.className = "pill-btn pill-btn-sm pill-btn-danger"; delBtn.textContent = "Delete";
-          delBtn.onclick = function () { routines = routines.filter(function (x) { return x.id !== r.id; }); saveRoutines(); renderRoutines(); };
-          item.append(addBtn, delBtn); list.appendChild(item);
-        });
-      }
+        if (repeatList) repeatList.innerHTML = "";
 
-      function populateRoutineCalendar() {
-        const monthSel = document.getElementById("routineYearMonthSelect");
-        if (monthSel && !monthSel.children.length) {
-          MONTHS.forEach(function (m, i) { const opt = document.createElement("option"); opt.value = String(i + 1); opt.textContent = m; monthSel.appendChild(opt); });
+        if (!routines.length) {
+          list.innerHTML = '<div class="empty-state" style="padding:18px 8px;">No routines yet.</div>';
+        } else {
+          routines.forEach(function (r) {
+            const item = document.createElement("div");
+            item.className = "routine-item";
+            const info = document.createElement("div");
+            info.className = "grow";
+            info.innerHTML = '<div style="font-weight:600;font-size:14px;">' + (r.title || "Untitled") + '</div>' +
+              '<div style="font-size:12px;color:var(--text-muted);text-transform:capitalize;">' + (r.freq || "daily") + (r.note ? " · " + r.note : "") + '</div>';
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "pill-btn pill-btn-sm pill-btn-danger";
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", function () {
+              routines = routines.filter(function (x) { return x.id !== r.id; });
+              saveRoutines();
+              renderRoutines();
+            });
+            item.append(info, delBtn);
+            list.appendChild(item);
+          });
         }
-        const grid = document.getElementById("miniCalendarGrid");
-        const hiddenInput = document.getElementById("routineMonthDayInput");
-        const label = document.getElementById("routineMonthDayLabel");
-        grid.innerHTML = "";
-        for (let d = 1; d <= 31; d++) {
-          const btn = document.createElement("button"); btn.type = "button";
-          btn.className = "mini-cal-day" + (Number(hiddenInput.value) === d ? " is-selected" : "");
-          btn.textContent = String(d);
-          btn.onclick = function () { hiddenInput.value = String(d); label.textContent = "Day " + d; populateRoutineCalendar(); };
-          grid.appendChild(btn);
+
+        if (repeatList) {
+          const repeatingTasks = tasks.filter(function (t) {
+            return t && t.repeat && t.repeat.type && t.repeat.type !== "none";
+          });
+          if (!repeatingTasks.length) {
+            repeatList.innerHTML = '<div class="empty-state" style="padding:18px 8px;">No repeating tasks yet.</div>';
+          } else {
+            repeatingTasks.forEach(function (t) {
+              const item = document.createElement("div");
+              item.className = "routine-item";
+              const info = document.createElement("div");
+              info.className = "grow";
+              info.style.cursor = "pointer";
+              const summary = formatTaskRepeatSummary(t.repeat);
+              info.innerHTML = '<div style="font-weight:600;font-size:14px;">' + (t.title || "Untitled task") + '</div>' +
+                '<div style="font-size:12px;color:var(--text-muted);">' + summary + (t.note ? " · " + t.note : "") + '</div>';
+              info.addEventListener("click", function () {
+                openDetailDrawer(t.id);
+              });
+              const stopBtn = document.createElement("button");
+              stopBtn.type = "button";
+              stopBtn.className = "pill-btn pill-btn-sm";
+              stopBtn.textContent = "Stop";
+              stopBtn.addEventListener("click", function () {
+                t.repeat = { type: "none", days: [], interval: 1, unit: "days" };
+                saveTasks();
+                renderRoutines();
+                showToast("Repeat removed");
+              });
+              item.append(info, stopBtn);
+              repeatList.appendChild(item);
+            });
+          }
         }
       }
 
       function openRoutinePage() {
-        ["settings-drawer", "detail-drawer", "archive-page", "today-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
+        ["settings-drawer", "detail-drawer", "archive-page", "calendar-page", "today-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
         document.getElementById("routine-page").classList.remove("is-hidden");
+        document.querySelector(".top-actions-fab").classList.add("is-hidden");
         populateRoutineCalendar(); renderRoutines();
       }
+      function populateRoutineCalendar() {
+        const grid = document.getElementById("miniCalendarGrid");
+        if (grid && !grid.children.length) {
+          for (let d = 1; d <= 31; d++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mini-cal-day" + (d === 1 ? " is-selected" : "");
+            btn.textContent = String(d);
+            btn.addEventListener("click", function () {
+              grid.querySelectorAll(".mini-cal-day").forEach(function (el) { el.classList.remove("is-selected"); });
+              btn.classList.add("is-selected");
+              const lbl = document.getElementById("routineMonthDayLabel");
+              if (lbl) lbl.textContent = "Day " + d;
+            });
+            grid.appendChild(btn);
+          }
+        }
+        const monthSel = document.getElementById("routineYearMonthSelect");
+        if (monthSel && !monthSel.children.length) {
+          MONTHS.forEach(function (m, idx) {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = m;
+            monthSel.appendChild(opt);
+          });
+        }
+      }
       function closeRoutinePage() {
-        ["routine-page", "archive-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
+        ["routine-page", "archive-page", "calendar-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
         document.getElementById("today-page").classList.remove("is-hidden");
         document.querySelector(".top-actions-fab").classList.remove("is-hidden");
       }
       function openArchivePage() {
-        ["settings-drawer", "detail-drawer", "routine-page", "today-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
+        ["settings-drawer", "detail-drawer", "routine-page", "calendar-page", "today-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
         document.getElementById("archive-page").classList.remove("is-hidden");
         document.querySelector(".top-actions-fab").classList.add("is-hidden");
         isClearArchiveConfirming = false; renderArchive();
+      }
+      function saveCalendarDays() {
+        try { localStorage.setItem(STORAGE_KEYS.calendarDays, JSON.stringify(calendarDays)); } catch (e) {}
+      }
+      function renderLargeCalendar() {
+        const titleEl = document.getElementById("calMonthTitle");
+        const grid = document.getElementById("largeCalendarGrid");
+        if (!titleEl || !grid) return;
+
+        titleEl.textContent = MONTHS[calViewMonth] + " " + calViewYear;
+
+        document.querySelectorAll(".cal-mode-tab").forEach(function (tab) {
+          const isActive = tab.dataset.calMode === activeCalMode;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+
+        grid.innerHTML = "";
+        const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        const todayStr = todayIso();
+
+        for (let i = 0; i < firstDay; i++) {
+          const empty = document.createElement("div");
+          empty.className = "cal-day-cell is-empty";
+          grid.appendChild(empty);
+        }
+
+        const personalSet = new Set(calendarDays.personal);
+        const workSet = new Set(calendarDays.work);
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = calViewYear + "-" + String(calViewMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+          const hasPersonal = personalSet.has(dateStr);
+          const hasWork = workSet.has(dateStr);
+          const isSelectedForActive = activeCalMode === "work" ? hasWork : hasPersonal;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day-cell" +
+            (dateStr === todayStr ? " is-today" : "") +
+            (isSelectedForActive ? (activeCalMode === "work" ? " is-selected-work" : " is-selected-personal") : "");
+          btn.setAttribute("aria-pressed", String(isSelectedForActive));
+
+          const numSpan = document.createElement("span");
+          numSpan.textContent = String(d);
+          btn.appendChild(numSpan);
+
+          if (hasPersonal || hasWork) {
+            const dots = document.createElement("div");
+            dots.className = "cal-day-dots";
+            if (hasPersonal) {
+              const pDot = document.createElement("span");
+              pDot.className = "cal-dot cal-dot--personal";
+              dots.appendChild(pDot);
+            }
+            if (hasWork) {
+              const wDot = document.createElement("span");
+              wDot.className = "cal-dot cal-dot--work";
+              dots.appendChild(wDot);
+            }
+            btn.appendChild(dots);
+          }
+
+          btn.addEventListener("click", function () {
+            calFocusedDate = dateStr;
+            updateCalSelectedDateBadge();
+            calendarDays[activeCalMode] = calendarDays[activeCalMode].includes(dateStr) ? [] : [dateStr];
+            saveCalendarDays();
+            renderLargeCalendar();
+          });
+
+          grid.appendChild(btn);
+        }
+
+        updateCalSelectedDateBadge();
+      }
+      function updateCalSelectedDateBadge() {
+        const badge = document.getElementById("calSelectedDateBadge");
+        if (!badge) return;
+        const parts = String(calFocusedDate || todayIso()).split("-").map(Number);
+        if (parts.length === 3) {
+          const d = new Date(parts[0], parts[1] - 1, parts[2]);
+          badge.textContent = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        } else {
+          badge.textContent = calFocusedDate || todayIso();
+        }
+      }
+      function openCalendarPage(mode) {
+        if (mode === "work" || mode === "personal") activeCalMode = mode;
+        if (!calFocusedDate) calFocusedDate = todayIso();
+        ["settings-drawer", "detail-drawer", "routine-page", "archive-page", "today-page"].forEach(function (id) { document.getElementById(id).classList.add("is-hidden"); });
+        document.getElementById("calendar-page").classList.remove("is-hidden");
+        document.querySelector(".top-actions-fab").classList.add("is-hidden");
+        renderLargeCalendar();
       }
 
       on("quickAddForm", "submit", function (e) {
@@ -2156,14 +3386,79 @@
       on("quickAddBtn", "click", openRoutinePage);
       on("routineBackBtn", "click", closeRoutinePage);
       on("archiveBackBtn", "click", closeRoutinePage);
+      on("calendarBackBtn", "click", closeRoutinePage);
+      on("calendarTopBtn", "click", function () { openCalendarPage(isWorkMode ? "work" : "personal"); });
+      on("settingsBtn", "click", function () { document.getElementById("settings-drawer").classList.remove("is-hidden"); });
+      on("openArchiveFromSettingsBtn", "click", openArchivePage);
       on("openRoutinesFromSettingsBtn", "click", openRoutinePage);
-      on("drawerOpenRoutinesBtn", "click", openRoutinePage);
-      on("archiveTopBtn", "click", function () {
-        if (!document.getElementById("archive-page").classList.contains("is-hidden")) closeRoutinePage(); else openArchivePage();
+      on("openCalendarFromSettingsBtn", "click", function () { openCalendarPage(isWorkMode ? "work" : "personal"); });
+      on("openWorkCalendarBtn", "click", function () { openCalendarPage("work"); });
+      on("calTabPersonal", "click", function () { activeCalMode = "personal"; renderLargeCalendar(); });
+      on("calTabWork", "click", function () { activeCalMode = "work"; renderLargeCalendar(); });
+      on("calPrevMonthBtn", "click", function () {
+        calViewMonth--;
+        if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+        renderLargeCalendar();
       });
-      on("settingsBtn", "click", function () {
-        renderSyncSettings(); renderWorkModeSettings();
-        document.getElementById("settings-drawer").classList.remove("is-hidden");
+      on("calNextMonthBtn", "click", function () {
+        calViewMonth++;
+        if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+        renderLargeCalendar();
+      });
+      on("calendarClearModeBtn", "click", function () {
+        const prefix = calViewYear + "-" + String(calViewMonth + 1).padStart(2, "0") + "-";
+        calendarDays[activeCalMode] = calendarDays[activeCalMode].filter(function (d) { return !d.startsWith(prefix); });
+        saveCalendarDays();
+        renderLargeCalendar();
+        showToast("Cleared " + activeCalMode + " days for " + MONTHS[calViewMonth]);
+      });
+      on("calQuickTaskForm", "submit", function (e) {
+        e.preventDefault();
+        const titleInput = document.getElementById("calTaskTitleInput");
+        const timeInput = document.getElementById("calTaskTimeInput");
+        const offsetSelect = document.getElementById("calTaskReminderOffsetSelect");
+        const title = titleInput ? titleInput.value.trim() : "";
+        const timeVal = timeInput && timeInput.value ? timeInput.value : "09:00";
+        const offsetVal = offsetSelect ? offsetSelect.value : "0";
+        if (!title) return;
+
+        const dateStr = calFocusedDate || todayIso();
+        const dateParts = dateStr.split("-").map(Number);
+        const timeParts = timeVal.split(":").map(Number);
+        const dueDate = new Date(
+          dateParts[0],
+          (dateParts[1] || 1) - 1,
+          dateParts[2] || 1,
+          timeParts[0] || 0,
+          timeParts[1] || 0,
+          0,
+          0
+        );
+        const dueAt = Number.isNaN(dueDate.getTime()) ? null : dueDate.getTime();
+        const reminderAt = computeReminderAtFromDue(dueAt, offsetVal);
+
+        const newTask = {
+          id: uid(),
+          title: title,
+          note: "Due " + dueDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }),
+          completed: false,
+          important: false,
+          workingOn: false,
+          priority: "none",
+          subtasks: [],
+          routineId: null,
+          dueAt: dueAt,
+          reminderOffset: offsetVal === "none" ? "none" : Number(offsetVal),
+          reminderAt: reminderAt
+        };
+
+        tasks.unshift(newTask);
+        saveTasks();
+        syncTaskReminderToWorker(newTask);
+        renderTasks();
+        playAddChime();
+        if (titleInput) titleInput.value = "";
+        showToast("Due " + dueDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
       });
       on("settingsCloseBtn", "click", function () { document.getElementById("settings-drawer").classList.add("is-hidden"); });
       on("settings-drawer", "click", function (e) { if (e.target === e.currentTarget) e.currentTarget.classList.add("is-hidden"); });
@@ -2174,27 +3469,189 @@
       });
       on("drawerCloseBtn", "click", function () { document.getElementById("detail-drawer").classList.add("is-hidden"); selectedTaskId = null; });
       on("detail-drawer", "click", function (e) { if (e.target === e.currentTarget) { e.currentTarget.classList.add("is-hidden"); selectedTaskId = null; } });
-      on("drawerEditToggleBtn", "click", function () { isDetailEditing = !isDetailEditing; document.getElementById("drawerRoutinePanel").classList.toggle("is-hidden", !isDetailEditing); });
-      on("drawerTitleInput", "input", function (e) { const t = tasks.find(function (x) { return x.id === selectedTaskId; }); if (t) { t.title = e.target.value; saveTasks(); renderTasks(); } });
-      on("drawerNoteInput", "input", function (e) { const t = tasks.find(function (x) { return x.id === selectedTaskId; }); if (t) { t.note = e.target.value; saveTasks(); renderTasks(); } });
-      on("drawerReminderInput", "change", function (e) {
-        const t = tasks.find(function (x) { return x.id === selectedTaskId; });
-        if (!t) return;
-        const ts = e.target.value ? new Date(e.target.value).getTime() : null;
-        t.reminderAt = ts && !Number.isNaN(ts) ? ts : null;
-        saveTasks();
-        syncTaskReminderToWorker(t);
-        showToast(t.reminderAt ? "Reminder set" : "Reminder cleared");
+
+      // Swipe right on #detail-drawer panel to dismiss the drawer
+      (function initDetailDrawerSwipeClose() {
+        const backdrop = document.getElementById("detail-drawer");
+        const panel = backdrop ? backdrop.querySelector(".drawer-panel") : null;
+        if (!backdrop || !panel) return;
+
+        let startX = 0;
+        let startY = 0;
+        let currentDx = 0;
+        let activePointerId = null;
+        let isTracking = false;
+        let isHorizontalSwipe = false;
+        let closeTimer = null;
+
+        function resetPanelGesture() {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+          panel.classList.remove("is-swiping");
+          panel.style.transform = "";
+          backdrop.style.backgroundColor = "";
+          backdrop.style.backdropFilter = "";
+          backdrop.style.webkitBackdropFilter = "";
+          activePointerId = null;
+          isTracking = false;
+          isHorizontalSwipe = false;
+          currentDx = 0;
+        }
+
+        // Reset any leftover transform whenever the drawer is opened
+        const observer = new MutationObserver(function () {
+          if (!backdrop.classList.contains("is-hidden")) {
+            resetPanelGesture();
+          }
+        });
+        observer.observe(backdrop, { attributes: true, attributeFilter: ["class"] });
+
+        panel.addEventListener("pointerdown", function (e) {
+          if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+          if (e.target && e.target.closest("input, textarea, select, button, .due-cal-popover, .custom-select-menu, .custom-time-popover")) return;
+          clearTimeout(closeTimer);
+          closeTimer = null;
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          currentDx = 0;
+          isTracking = true;
+          isHorizontalSwipe = false;
+        });
+
+        panel.addEventListener("pointermove", function (e) {
+          if (!isTracking || e.pointerId !== activePointerId) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+
+          if (!isHorizontalSwipe) {
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+            if (dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+              isHorizontalSwipe = true;
+              panel.classList.add("is-swiping");
+              try { panel.setPointerCapture(e.pointerId); } catch (err) {}
+            } else {
+              isTracking = false;
+              activePointerId = null;
+              return;
+            }
+          }
+
+          currentDx = Math.max(0, dx);
+          const panelWidth = Math.max(panel.offsetWidth || 320, 1);
+          const progress = Math.min(1, currentDx / panelWidth);
+          panel.style.transform = "translate3d(" + currentDx + "px, 0, 0)";
+          backdrop.style.backgroundColor = "rgba(2, 6, 23, " + (0.45 * (1 - progress * 0.85)).toFixed(3) + ")";
+        });
+
+        function finishSwipe(e) {
+          if (!isTracking || (e && e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+          if (activePointerId !== null && panel.hasPointerCapture && panel.hasPointerCapture(activePointerId)) {
+            try { panel.releasePointerCapture(activePointerId); } catch (err) {}
+          }
+
+          if (!isHorizontalSwipe) {
+            resetPanelGesture();
+            return;
+          }
+
+          const panelWidth = panel.offsetWidth || 320;
+          const shouldClose = currentDx > Math.min(110, panelWidth * 0.28);
+          panel.classList.remove("is-swiping");
+          isTracking = false;
+          isHorizontalSwipe = false;
+          activePointerId = null;
+
+          if (shouldClose) {
+            panel.style.transform = "translate3d(100%, 0, 0)";
+            backdrop.style.backgroundColor = "rgba(2, 6, 23, 0)";
+            closeTimer = setTimeout(function () {
+              backdrop.classList.add("is-hidden");
+              selectedTaskId = null;
+              resetPanelGesture();
+            }, 190);
+          } else {
+            resetPanelGesture();
+          }
+        }
+
+        panel.addEventListener("pointerup", finishSwipe);
+        panel.addEventListener("pointercancel", function (e) {
+          if (isHorizontalSwipe && currentDx > 90) {
+            finishSwipe(e);
+          } else {
+            resetPanelGesture();
+          }
+        });
+      })();
+      on("drawerRepeatTrigger", "click", function () {
+        const menu = document.getElementById("drawerRepeatMenu");
+        if (!menu) return;
+        const willOpen = menu.classList.contains("is-hidden");
+        menu.classList.toggle("is-hidden", !willOpen);
+        this.setAttribute("aria-expanded", String(willOpen));
       });
-      on("drawerClearReminderBtn", "click", function () {
+      document.querySelectorAll("#drawerRepeatMenu .custom-select-option").forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          const t = tasks.find(function (x) { return x.id === selectedTaskId; });
+          if (!t) return;
+          const rep = ensureTaskRepeatObj(t);
+          rep.type = opt.dataset.value || "none";
+          saveTasks();
+          syncTaskRepeatUI(t);
+          showToast(rep.type === "none" ? "Repeat cleared" : "Repeat updated");
+        });
+      });
+      document.querySelectorAll("#drawerRepeatWeekdays .day-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const t = tasks.find(function (x) { return x.id === selectedTaskId; });
+          if (!t) return;
+          const rep = ensureTaskRepeatObj(t);
+          if (!Array.isArray(rep.days)) rep.days = [];
+          const day = Number(chip.dataset.day);
+          const idx = rep.days.indexOf(day);
+          if (idx >= 0) rep.days.splice(idx, 1); else rep.days.push(day);
+          saveTasks();
+          chip.classList.toggle("is-active", rep.days.includes(day));
+        });
+      });
+      on("drawerRepeatIntervalInput", "input", function (e) {
         const t = tasks.find(function (x) { return x.id === selectedTaskId; });
         if (!t) return;
-        t.reminderAt = null;
-        const remInput = document.getElementById("drawerReminderInput");
-        if (remInput) remInput.value = "";
+        const rep = ensureTaskRepeatObj(t);
+        rep.interval = Math.max(1, parseInt(e.target.value, 10) || 1);
+        const lbl = document.getElementById("drawerRepeatLabel");
+        if (lbl && rep.type === "custom") {
+          lbl.textContent = "Every " + rep.interval + " " + (REPEAT_UNIT_LABELS[rep.unit || "days"] || "day(s)");
+        }
         saveTasks();
-        syncTaskReminderToWorker(t);
-        showToast("Reminder cleared");
+      });
+      on("drawerRepeatUnitTrigger", "click", function () {
+        const menu = document.getElementById("drawerRepeatUnitMenu");
+        if (!menu) return;
+        const willOpen = menu.classList.contains("is-hidden");
+        menu.classList.toggle("is-hidden", !willOpen);
+        this.setAttribute("aria-expanded", String(willOpen));
+      });
+      document.querySelectorAll("#drawerRepeatUnitMenu .custom-select-option").forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          const t = tasks.find(function (x) { return x.id === selectedTaskId; });
+          if (!t) return;
+          const rep = ensureTaskRepeatObj(t);
+          rep.unit = opt.dataset.value || "days";
+          saveTasks();
+          syncTaskRepeatUI(t);
+        });
+      });
+      on("drawerAddSubtaskBtn", "click", function () {
+        const t = tasks.find(function (x) { return x.id === selectedTaskId; });
+        if (!t) return;
+        if (!Array.isArray(t.subtasks)) t.subtasks = [];
+        t.subtasks.push({ id: uid(), title: "", completed: false });
+        saveTasks();
+        renderDrawerSubtasks(t);
+        const inputs = document.querySelectorAll("#drawerSubtaskList .subtask-text");
+        if (inputs.length) inputs[inputs.length - 1].focus();
       });
       on("enablePushBtn", "click", subscribeToPushReminders);
       on("saveSyncConfigBtn", "click", function () {
@@ -2238,6 +3695,13 @@
         clearTimeout(workPauseTimeout);
         manualWorkOverride = manualWorkOverride === null ? true : (manualWorkOverride ? false : null);
         syncActiveModeArrays(); renderTasks(); renderRoutines();
+      });
+      on("workModeGearBtn", "click", function () {
+        const body = document.getElementById("workModeSettingsBody");
+        if (!body) return;
+        const willOpen = body.classList.contains("is-hidden");
+        body.classList.toggle("is-hidden", !willOpen);
+        this.setAttribute("aria-expanded", String(willOpen));
       });
       on("uploadCustomBgBtn", "click", function () { document.getElementById("uploadCustomBgInput").click(); });
       on("uploadCustomBgInput", "change", function (e) {
@@ -2295,6 +3759,135 @@
         document.getElementById("routineMonthDayWrap").classList.toggle("is-hidden", v !== "monthly");
         document.getElementById("routineYearlyWrap").classList.toggle("is-hidden", v !== "yearly");
       });
+      on("routineFreqTrigger", "click", function () {
+        const menu = document.getElementById("routineFreqMenu");
+        if (!menu) return;
+        const willOpen = menu.classList.contains("is-hidden");
+        menu.classList.toggle("is-hidden", !willOpen);
+        this.setAttribute("aria-expanded", String(willOpen));
+      });
+      document.querySelectorAll("#routineFreqMenu .custom-select-option").forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          const val = opt.dataset.value || "daily";
+          const sel = document.getElementById("routineFreqSelect");
+          const lbl = document.getElementById("routineFreqLabel");
+          if (sel) {
+            sel.value = val;
+            sel.dispatchEvent(new Event("change"));
+          }
+          if (lbl) lbl.textContent = opt.textContent;
+          document.querySelectorAll("#routineFreqMenu .custom-select-option").forEach(function (el) {
+            el.classList.toggle("is-active", el === opt);
+          });
+          const menu = document.getElementById("routineFreqMenu");
+          const trig = document.getElementById("routineFreqTrigger");
+          if (menu) menu.classList.add("is-hidden");
+          if (trig) trig.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Enhance native time inputs with KINETA's frosted-glass time picker popover
+      function enhanceTimeInput(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input || input.dataset.enhanced === "1") return;
+        input.dataset.enhanced = "1";
+
+        const wrap = document.createElement("div");
+        wrap.className = "custom-time-wrap";
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        input.classList.add("is-hidden");
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "cal-trigger-btn";
+        trigger.style.fontVariantNumeric = "tabular-nums";
+        trigger.style.fontWeight = "600";
+        const valSpan = document.createElement("span");
+        valSpan.textContent = input.value || "09:00";
+        const icon = document.createElement("span");
+        icon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.78;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+        trigger.append(valSpan, icon);
+        wrap.appendChild(trigger);
+
+        const pop = document.createElement("div");
+        pop.className = "custom-time-popover is-hidden";
+        const cols = document.createElement("div");
+        cols.className = "custom-time-cols";
+        const hCol = document.createElement("div");
+        hCol.className = "custom-time-col";
+        const mCol = document.createElement("div");
+        mCol.className = "custom-time-col";
+
+        const syncDisplay = function () {
+          valSpan.textContent = input.value || "09:00";
+          const parts = (input.value || "09:00").split(":");
+          const ch = parts[0] || "09";
+          const cm = parts[1] || "00";
+          hCol.querySelectorAll(".custom-time-cell").forEach(function (b) {
+            b.classList.toggle("is-active", b.dataset.val === ch);
+          });
+          mCol.querySelectorAll(".custom-time-cell").forEach(function (b) {
+            b.classList.toggle("is-active", b.dataset.val === cm);
+          });
+        };
+
+        for (let h = 0; h < 24; h++) {
+          const hs = String(h).padStart(2, "0");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "custom-time-cell";
+          btn.dataset.val = hs;
+          btn.textContent = hs;
+          btn.addEventListener("click", function () {
+            const curM = (input.value || "09:00").split(":")[1] || "00";
+            input.value = hs + ":" + curM;
+            input.dispatchEvent(new Event("change"));
+            syncDisplay();
+          });
+          hCol.appendChild(btn);
+        }
+        for (let m = 0; m < 60; m++) {
+          const ms = String(m).padStart(2, "0");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "custom-time-cell";
+          btn.dataset.val = ms;
+          btn.textContent = ms;
+          btn.addEventListener("click", function () {
+            const curH = (input.value || "09:00").split(":")[0] || "09";
+            input.value = curH + ":" + ms;
+            input.dispatchEvent(new Event("change"));
+            syncDisplay();
+          });
+          mCol.appendChild(btn);
+        }
+
+        cols.append(hCol, mCol);
+        pop.appendChild(cols);
+        wrap.appendChild(pop);
+
+        trigger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const willOpen = pop.classList.contains("is-hidden");
+          document.querySelectorAll(".custom-time-popover").forEach(function (p) { p.classList.add("is-hidden"); });
+          if (willOpen) {
+            syncDisplay();
+            pop.classList.remove("is-hidden");
+            const activeH = hCol.querySelector(".is-active");
+            const activeM = mCol.querySelector(".is-active");
+            if (activeH) activeH.scrollIntoView({ block: "center" });
+            if (activeM) activeM.scrollIntoView({ block: "center" });
+          }
+        });
+        input.addEventListener("change", syncDisplay);
+      }
+      ["dueCalTimeInput", "calTaskTimeInput", "workSchedStartInput", "workSchedEndInput"].forEach(enhanceTimeInput);
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".custom-time-wrap")) {
+          document.querySelectorAll(".custom-time-popover").forEach(function (p) { p.classList.add("is-hidden"); });
+        }
+      });
       document.querySelectorAll("#routineWeekdays .day-chip").forEach(function (chip) {
         chip.addEventListener("click", function () { chip.classList.toggle("is-active"); });
       });
@@ -2315,7 +3908,6 @@
       renderWorkModeSettings();
       renderSyncSettings();
       applyBackground(bgConfig);
-      updateWorkingOnButton();
       renderTasks();
 
       setInterval(function () {
