@@ -3138,7 +3138,7 @@
         const noteInput = document.getElementById("drawerNoteInput");
         if (noteInput) noteInput.value = task.note || "";
 
-        const dueTs = task.dueAt || task.reminderAt || null;
+        const dueTs = task.dueAt || null;
         updateDrawerDueLabel(dueTs);
 
         const timeInput = document.getElementById("dueCalTimeInput");
@@ -3150,7 +3150,8 @@
             dueCalSelectedIso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
             if (timeInput) {
               timeInput.value = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-              timeInput.dispatchEvent(new Event("change"));
+              const label = timeInput.parentElement.querySelector("button span");
+              if (label) label.textContent = timeInput.value;
             }
           }
         } else {
@@ -3160,7 +3161,8 @@
           dueCalSelectedIso = todayIso();
           if (timeInput) {
             timeInput.value = "09:00";
-            timeInput.dispatchEvent(new Event("change"));
+            const label = timeInput.parentElement.querySelector("button span");
+            if (label) label.textContent = timeInput.value;
           }
         }
 
