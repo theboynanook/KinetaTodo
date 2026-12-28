@@ -2561,6 +2561,30 @@
         if (el) el.textContent = text;
       }
 
+      async function refreshPushStatus() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+    setPushStatus("Push not supported on this browser");
+    return;
+  }
+  if (!("Notification" in window) || Notification.permission !== "granted") {
+    setPushStatus("Not subscribed");
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      setPushStatus("Subscribed & ready");
+      const btn = document.getElementById("enablePushBtn");
+      if (btn) btn.textContent = "Push Reminders Enabled";
+    } else {
+      setPushStatus("Not subscribed");
+    }
+  } catch (e) {
+    setPushStatus("Not subscribed");
+  }
+}
+
       async function subscribeToPushReminders() {
         const base = String((document.getElementById("pushWorkerUrlInput")?.value || syncConfig.pushWorkerUrl || "")).trim().replace(/\/+$/, "");
         if (!base) {
