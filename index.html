@@ -609,6 +609,11 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(2, 6, 23, 0.16);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
+
+
+      
+      
+      
     }
     html[data-tone="light"] input[type="time"],
     html[data-tone="light"] input[type="datetime-local"] {
@@ -651,6 +656,14 @@
       color: var(--accent-ink);
       outline: none;
     }
+
+
+    
+
+
+
+
+    
     input[type="time"]::-webkit-calendar-picker-indicator,
     input[type="datetime-local"]::-webkit-calendar-picker-indicator {
       cursor: pointer;
@@ -2561,30 +2574,6 @@
         if (el) el.textContent = text;
       }
 
-      async function refreshPushStatus() {
-  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-    setPushStatus("Push not supported on this browser");
-    return;
-  }
-  if (!("Notification" in window) || Notification.permission !== "granted") {
-    setPushStatus("Not subscribed");
-    return;
-  }
-  try {
-    const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.getSubscription();
-    if (sub) {
-      setPushStatus("Subscribed & ready");
-      const btn = document.getElementById("enablePushBtn");
-      if (btn) btn.textContent = "Push Reminders Enabled";
-    } else {
-      setPushStatus("Not subscribed");
-    }
-  } catch (e) {
-    setPushStatus("Not subscribed");
-  }
-}
-
       async function subscribeToPushReminders() {
         const base = String((document.getElementById("pushWorkerUrlInput")?.value || syncConfig.pushWorkerUrl || "")).trim().replace(/\/+$/, "");
         if (!base) {
@@ -4225,12 +4214,37 @@
       });
       on("routineMonthDayTrigger", "click", function () { document.getElementById("miniCalendarPopover").classList.toggle("is-hidden"); });
       on("miniCalCloseBtn", "click", function () { document.getElementById("miniCalendarPopover").classList.add("is-hidden"); });
+      // Create one occurrence per scheduled local day, without duplicates on refresh.
+      function syncRoutinesToToday() {
+        const now = new Date(), day = now.getDay(), iso = todayIso();
+        let added = false;
+        routines.forEach(function (r) {
+          const freq = r.freq || "daily";
+          let due = freq === "daily";
+          if (freq === "weekly") due = Array.isArray(r.weekdays) && r.weekdays.map(Number).includes(day);
+          if (freq === "monthly") due = Number(r.monthDay) === now.getDate();
+          if (freq === "yearly") due = Number(r.yearMonth) === now.getMonth() + 1 && Number(r.yearDay) === now.getDate();
+          if (!due || tasks.some(function (t) { return t.routineId === r.id && t.routineDate === iso; })) return;
+          tasks.unshift({ id: uid(), title: r.title || "Routine", note: r.note || "", completed: false,
+            important: false, workingOn: false, priority: "none", subtasks: [], routineId: r.id, routineDate: iso });
+          added = true;
+        });
+        if (added) { saveTasks(); renderTasks(); }
+        return added;
+      }
       on("routineForm", "submit", function (e) {
         e.preventDefault();
         const title = document.getElementById("routineTitleInput").value.trim(); if (!title) return;
-        routines.unshift({ id: uid(), title: title, note: document.getElementById("routineNoteInput").value.trim(), freq: document.getElementById("routineFreqSelect").value });
+        const freq = document.getElementById("routineFreqSelect").value;
+        const weekdays = Array.from(document.querySelectorAll("#routineWeekdays .day-chip.is-active"), function (chip) { return Number(chip.dataset.day); });
+        if (freq === "weekly" && !weekdays.length) { showToast("Choose at least one weekday"); return; }
+        const monthLabel = document.getElementById("routineMonthDayLabel").textContent;
+        routines.unshift({ id: uid(), title: title, note: document.getElementById("routineNoteInput").value.trim(), freq: freq,
+          weekdays: weekdays, monthDay: Number((monthLabel.match(/\d+/) || [1])[0]),
+          yearMonth: Number(document.getElementById("routineYearMonthSelect").value) || 1,
+          yearDay: Number(document.getElementById("routineYearDayInput").value) || 1 });
         saveRoutines(); document.getElementById("routineTitleInput").value = ""; document.getElementById("routineNoteInput").value = "";
-        renderRoutines(); showToast("Routine saved");
+        renderRoutines(); syncRoutinesToToday(); showToast("Routine saved");
       });
 
       loadState();
@@ -4241,14 +4255,18 @@
       renderSyncSettings();
       applyBackground(bgConfig);
       renderTasks();
+      syncRoutinesToToday();
 
       setInterval(function () {
         if (syncActiveModeArrays()) {
           renderTasks(); renderRoutines();
           syncModeWithWorker(currentModePrefix(), false);
         }
+        syncRoutinesToToday();
       }, 30000);
 
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) syncRoutinesToToday(); });
+      window.addEventListener("focus", syncRoutinesToToday);
       window.addEventListener("online", function () { syncModeWithWorker(currentModePrefix(), false); });
       syncModeWithWorker(currentModePrefix(), false);
 
