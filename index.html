@@ -248,11 +248,20 @@
     }
     .header-date {
       margin: 0;
-      font-size: clamp(42px, 8vw, 56px);
+      font-size: clamp(30px, 6.8vw, 46px);
       font-weight: 350;
       letter-spacing: -0.04em;
-      line-height: 1.04;
+      line-height: 1.06;
       color: var(--text);
+    }
+    .header-date-line {
+      display: block;
+    }
+    .header-date-subline {
+      display: block;
+      font-size: 0.72em;
+      opacity: 0.88;
+      margin-top: 2px;
     }
     .header-sub {
       margin: 6px 0 0;
@@ -1213,10 +1222,13 @@
   <div id="bg-accent-ripple" aria-hidden="true"></div>
 
   <div id="splash-screen" role="status" aria-label="Loading KINETA" style="opacity:1;visibility:visible;">
-    <svg class="splash-logo" viewBox="0 0 280 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <polygon points="106,46 124,31 140,41 157,26 175,46" fill="#f8fafc" />
-      <text class="logo-wordmark" x="140" y="76" text-anchor="middle" font-family="Inter, 'Segoe UI Variable', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="0.14em">KINETA</text>
-    </svg>
+    <iframe
+      id="routineSplashFrame"
+      src="./routine-splash.html"
+      title="Today's Routines"
+      style="position:relative;z-index:2;width:100%;height:100%;border:0;background:transparent;"
+      loading="eager"
+    ></iframe>
   </div>
 
   <div class="top-actions-fab" role="group" aria-label="App actions">
@@ -2423,7 +2435,12 @@
               headers: buildWorkerHeaders(true),
               body: JSON.stringify({
                 updatedAt: localUpdatedAt || Date.now(),
-                data: { tasks: localTasks, routines: localRoutines }
+                data: {
+                  tasks: localTasks,
+                  routines: localRoutines,
+                  workSchedule: isWork ? workSchedule : undefined,
+                  calendarDays: isWork ? calendarDays : undefined
+                }
               })
             });
 
@@ -2467,6 +2484,24 @@
         if (isWork) {
           workTasks = nextTasks;
           workRoutines = nextRoutines;
+          if (remoteData.workSchedule && typeof remoteData.workSchedule === "object") {
+            workSchedule = {
+              enabled: !!remoteData.workSchedule.enabled,
+              start: remoteData.workSchedule.start || "09:00",
+              end: remoteData.workSchedule.end || "17:00",
+              days: Array.isArray(remoteData.workSchedule.days) ? remoteData.workSchedule.days : [1, 2, 3, 4, 5]
+            };
+            try { localStorage.setItem(STORAGE_KEYS.workSchedule, JSON.stringify(workSchedule)); } catch (e) {}
+            renderWorkModeSettings();
+          }
+          if (remoteData.calendarDays && typeof remoteData.calendarDays === "object") {
+            calendarDays = {
+              personal: Array.isArray(remoteData.calendarDays.personal) ? remoteData.calendarDays.personal : [],
+              work: Array.isArray(remoteData.calendarDays.work) ? remoteData.calendarDays.work : []
+            };
+            try { localStorage.setItem(STORAGE_KEYS.calendarDays, JSON.stringify(calendarDays)); } catch (e) {}
+            renderLargeCalendar();
+          }
           syncMeta.workUpdatedAt = remoteTs;
           syncMeta.workDirty = false;
           try {
@@ -2486,15 +2521,17 @@
           if (!isWorkMode) { tasks = personalTasks; routines = personalRoutines; }
         }
         saveSyncMeta();
+        syncActiveModeArrays();
+        syncRoutinesToToday();
         renderTasks();
         renderRoutines();
       }
-
-      function scheduleWorkerSync() {
-        clearTimeout(syncDebounceTimer);
-        syncDebounceTimer = setTimeout(function () {
-          syncModeWithWorker(currentModePrefix(), false);
-        }, 900);
+      function saveWorkScheduleAndSync() {
+        try { localStorage.setItem(STORAGE_KEYS.workSchedule, JSON.stringify(workSchedule)); } catch (e) {}
+        syncMeta.workUpdatedAt = Date.now();
+        syncMeta.workDirty = true;
+        saveSyncMeta();
+        scheduleWorkerSync();
       }
 
       function isWithinWorkSchedule(now) {
@@ -2800,7 +2837,13 @@
 
       function updateHeaderDate() {
         const el = document.getElementById("headerDate");
-        if (el) el.textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+        if (!el) return;
+        const now = new Date();
+        const weekday = now.toLocaleDateString(undefined, { weekday: "long" });
+        const monthDay = now.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+        el.innerHTML =
+          '<span class="header-date-line">' + weekday + '</span>' +
+          '<span class="header-date-subline">' + monthDay + '</span>';
       }
       function updateSelectionBar() {
         const bar = document.getElementById("selectionBar");
@@ -3779,16 +3822,26 @@
           const trig = document.getElementById("drawerReminderTrigger");
           if (menu) menu.classList.add("is-hidden");
           if (trig) trig.setAttribute("aria-expanded", "false");
-          if (!t) return;
-          t.reminderOffset = val === "none" ? "none" : Number(val);
-          if (!t.dueAt && val !== "none") {
-            applyDueFromPicker(dueCalSelectedIso || todayIso());
-          } else {
-            t.reminderAt = computeReminderAtFromDue(t.dueAt, val);
+          if (t) {
+            t.reminderOffset = val === "none" ? "none" : Number(val);
+            t.reminderAt = computeReminderAtFromDue(t.dueAt, t.reminderOffset);
             saveTasks();
             syncTaskReminderToWorker(t);
+            showToast(val === "none" ? "Reminder cleared" : "Reminder updated");
           }
-          showToast("Reminder updated");
+        });
+      });
+
+      on("workModeEnabledInput", "change", function (e) { workSchedule.enabled = !!e.target.checked; saveWorkScheduleAndSync(); syncActiveModeArrays(); syncRoutinesToToday(); renderTasks(); renderRoutines(); });
+      on("workSchedStartInput", "change", function (e) { workSchedule.start = e.target.value || "09:00"; saveWorkScheduleAndSync(); syncActiveModeArrays(); syncRoutinesToToday(); renderTasks(); renderRoutines(); });
+      on("workSchedEndInput", "change", function (e) { workSchedule.end = e.target.value || "17:00"; saveWorkScheduleAndSync(); syncActiveModeArrays(); syncRoutinesToToday(); renderTasks(); renderRoutines(); });
+      document.querySelectorAll("#workDaysRow .day-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const day = Number(chip.dataset.day);
+          const idx = workSchedule.days.indexOf(day);
+          if (idx >= 0) workSchedule.days.splice(idx, 1); else workSchedule.days.push(day);
+          saveWorkScheduleAndSync();
+          renderWorkModeSettings(); syncActiveModeArrays(); syncRoutinesToToday(); renderTasks(); renderRoutines();
         });
       });
 
@@ -4045,7 +4098,10 @@
       on("workModeManualBtn", "click", function () {
         clearTimeout(workPauseTimeout);
         manualWorkOverride = manualWorkOverride === null ? true : (manualWorkOverride ? false : null);
-        syncActiveModeArrays(); renderTasks(); renderRoutines();
+        syncActiveModeArrays();
+        syncRoutinesToToday();
+        renderTasks();
+        renderRoutines();
       });
       on("workModeGearBtn", "click", function () {
         const body = document.getElementById("workModeSettingsBody");
@@ -4289,6 +4345,12 @@
         setTimeout(function () { s.remove(); }, 520);
       }
 
+      window.addEventListener("message", function (e) {
+        if (e && e.data && e.data.type === "kineta:splashDone") {
+          dismissSplash();
+        }
+      });
+
       loadState();
       updateHeaderDate();
       renderPresetGrid();
@@ -4300,13 +4362,6 @@
       renderTasks();
       syncRoutinesToToday();
       setInterval(function () { if (syncActiveModeArrays()) { renderTasks(); syncRoutinesToToday(); renderRoutines(); } else { syncRoutinesToToday(); } }, 30000);
-      setTimeout(dismissSplash, 900);
-
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("./sw.js").catch(function () {});
-        });
-      }
       if (syncConfig.workerUrl) {
         setTimeout(function () { syncModeWithWorker(currentModePrefix(), false); }, 1100);
       }
