@@ -2621,7 +2621,15 @@
           const { publicKey } = await keyRes.json();
 
           setPushStatus("Step 3/4: Waiting for service worker...");
-          const reg = await withTimeout(navigator.serviceWorker.ready, 10000, "Service worker ready");
+          let reg = await navigator.serviceWorker.getRegistration();
+          if (!reg) {
+            reg = await withTimeout(
+              navigator.serviceWorker.register("./sw.js"),
+              10000,
+              "Service worker register"
+            );
+          }
+          reg = await withTimeout(navigator.serviceWorker.ready, 10000, "Service worker ready");
 
           setPushStatus("Step 3.5/4: Registering with Android push...");
           const subscription = await withTimeout(
