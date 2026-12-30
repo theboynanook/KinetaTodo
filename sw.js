@@ -1,6 +1,6 @@
 ```javascript
 /* KINETA Service Worker — Offline app shell + network-only TODOSYNC bypass + Web Push */
-const CACHE_NAME = 'kineta-pwa-v52';
+const CACHE_NAME = 'kineta-pwa-v53';
 // ... existing code ...
   event.respondWith(
     caches.match(req).then((cached) => {
