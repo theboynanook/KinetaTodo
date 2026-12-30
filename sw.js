@@ -1,7 +1,41 @@
-```javascript
 /* KINETA Service Worker — Offline app shell + network-only TODOSYNC bypass + Web Push */
-const CACHE_NAME = 'kineta-pwa-v54';
-// ... existing code ...
+const CACHE_NAME = 'kineta-pwa-v59';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './fixs.html',
+  './manifest.json',
+  './icon-192.png'
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      return Promise.allSettled(APP_SHELL.map((url) => cache.add(url)));
+    })
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = req.url || '';
+  // Bypass cache for Cloudflare Workers (TODOSYNC & Push Worker)
+  if (url.includes('.workers.dev') || url.includes('/vapid-public-key') || url.includes('/subscribe') || url.includes('/reminders')) {
+    event.respondWith(fetch(req));
+    return;
+  }
+
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
@@ -60,4 +94,3 @@ self.addEventListener('notificationclick', (event) => {
     })
   );
 });
-```
