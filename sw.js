@@ -1,5 +1,5 @@
 /* KINETA Service Worker — Offline app shell + network-only TODOSYNC bypass + Web Push */
-const CACHE_NAME = 'kineta-pwa-v60';
+const CACHE_NAME = 'kineta-pwa-v-beta-1';
 const APP_SHELL = [
   './',
   './index.html',
