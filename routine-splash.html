@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KINETA · Today's Routines</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020617;
+      color: #f8fafc;
+      font-family: "Inter", "Segoe UI Variable", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Crazy animated, colorful plasma aurora backdrop */
+    /* Darker blue, seamless plasma aurora backdrop */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(30, 64, 175, 0.28), transparent 55%),
+        linear-gradient(135deg, #020617, #030a1c, #071430, #020617);
+      background-size: 220% 220%;
+      animation: bgShift 10s ease-in-out infinite alternate;
+    }
+    .bg-aurora::before,
+    .bg-aurora::after {
+      content: "";
+      position: absolute;
+      width: 150vmax;
+      height: 150vmax;
+      border-radius: 42%;
+      filter: blur(78px);
+      opacity: 0.58;
+      mix-blend-mode: screen;
+    }
+    .bg-aurora::before {
+      top: -52%;
+      left: -42%;
+      background:
+        radial-gradient(circle at 30% 34%, #0284c7 0%, transparent 48%),
+        radial-gradient(circle at 70% 30%, #1d4ed8 0%, transparent 46%),
+        radial-gradient(circle at 50% 72%, #0f766e 0%, transparent 48%);
+      animation: flowA 8s ease-in-out infinite alternate;
+    }
+    .bg-aurora::after {
+      bottom: -54%;
+      right: -40%;
+      background:
+        radial-gradient(circle at 65% 58%, #312e81 0%, transparent 48%),
+        radial-gradient(circle at 32% 60%, #0369a1 0%, transparent 44%),
+        radial-gradient(circle at 60% 25%, #1e3a8a 0%, transparent 50%);
+      animation: flowB 9.5s ease-in-out infinite alternate;
+    }
+    .bg-prism {
+      position: fixed;
+      inset: -40%;
+      pointer-events: none;
+      opacity: 0.16;
+      filter: blur(72px);
+      mix-blend-mode: screen;
+      background: conic-gradient(
+        from 0deg,
+        #0284c7,
+        #1e40af,
+        #312e81,
+        #0f766e,
+        #0369a1,
+        #0284c7
+      );
+      animation: prismSpin 14s linear infinite;
+    }
+    @keyframes bgShift {
+      0%   { background-position: 0% 20%; }
+      50%  { background-position: 100% 80%; }
+      100% { background-position: 20% 100%; }
+    }
+    @keyframes flowA {
+      0%   { transform: translate3d(-10%, -8%, 0) rotate(0deg) scale(0.96); }
+      50%  { transform: translate3d(14%, 10%, 0) rotate(42deg) scale(1.16); }
+      100% { transform: translate3d(-4%, 14%, 0) rotate(78deg) scale(1.04); }
+    }
+    @keyframes flowB {
+      0%   { transform: translate3d(12%, 8%, 0) rotate(0deg) scale(1.08); }
+      50%  { transform: translate3d(-16%, -10%, 0) rotate(-48deg) scale(1.2); }
+      100% { transform: translate3d(6%, -14%, 0) rotate(-86deg) scale(0.98); }
+    }
+    @keyframes prismSpin {
+      from { transform: rotate(0deg) scale(1.1); }
+      to   { transform: rotate(360deg) scale(1.1); }
+    }
+
+    /* Full-screen canvas for glowing curving swooshes */
+    #swooshCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      gap: 22px;
+      cursor: pointer;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: fadeDown 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .brand svg {
+      width: min(56vw, 220px);
+      height: auto;
+      display: block;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(186, 230, 253, 0.85);
+    }
+
+    .routine-list {
+      width: min(92vw, 400px);
+      max-height: 52dvh;
+      overflow-y: auto;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 2px;
+    }
+    .routine-list::-webkit-scrollbar { display: none; }
+
+    .routine-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      animation: slideIn 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .routine-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.85);
+      background: rgba(56, 189, 248, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #7dd3fc;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+    .routine-text {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .routine-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .routine-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(186, 230, 253, 0.72);
+      text-transform: capitalize;
+      margin-top: 2px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.8);
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      opacity: 0;
+      animation: slideIn 480ms ease 140ms forwards;
+    }
+
+    .hint {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.58);
+      opacity: 0;
+      animation: fadeDown 420ms ease 300ms forwards;
+    }
+
+    .progress-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #2dd4bf);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+      transition: width linear;
+    }
+
+    /* Cute layered grassy plane at the bottom */
+    /* Clean white mountain peaks at the bottom matching the KINETA logo */
+    .grass-plane {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 340px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .grass-plane svg {
+      position: absolute;
+      left: -2%;
+      bottom: 0;
+      width: 104%;
+      height: 100%;
+      display: block;
+    }
+    @keyframes fadeDown {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-prism" aria-hidden="true"></div>
+  <canvas id="swooshCanvas" aria-hidden="true"></canvas>
+
+  <div class="grass-plane" aria-hidden="true">
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Subtle back white peak layer -->
+      <polygon points="0,240 0,165 210,72 410,168 640,48 860,160 1120,64 1320,148 1440,115 1440,240" fill="#e2e8f0" opacity="0.22" />
+      <!-- Mid translucent white peak layer -->
+      <polygon points="0,240 0,192 160,118 360,196 560,92 780,180 1000,88 1240,184 1440,136 1440,240" fill="#f1f5f9" opacity="0.45" />
+      <!-- Front crisp white logo-style mountain silhouette -->
+      <polygon points="0,240 0,208 260,142 460,208 720,126 940,202 1190,138 1440,200 1440,240" fill="#f8fafc" />
+    </svg>
+  </div>
+
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Skip intro">
+    <div class="brand">
+      <svg viewBox="0 0 280 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="106,46 124,31 140,41 157,26 175,46" fill="#f8fafc" />
+        <text x="140" y="76" text-anchor="middle" font-family="Inter, 'Segoe UI Variable', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="0.14em" fill="#f8fafc">KINETA</text>
+      </svg>
+      <p class="subtitle" id="subtitle">Today's Routines</p>
+    </div>
+
+    <div class="routine-list" id="routineList"></div>
+    <div class="hint">Tap anywhere to continue</div>
+  </div>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function getDueRoutinesForToday() {
+        const now = new Date();
+        const day = now.getDay();
+        const date = now.getDate();
+        const month = now.getMonth() + 1;
+
+        let personal = [];
+        let work = [];
+        try { personal = JSON.parse(localStorage.getItem("kineta.routines.v1") || "[]") || []; } catch (e) {}
+        try { work = JSON.parse(localStorage.getItem("kineta.workRoutines.v1") || "[]") || []; } catch (e) {}
+
+        const mode = new URLSearchParams(window.location.search).get("mode");
+        const source = mode === "work" ? work : personal;
+
+        return source.filter(function (r) {
+          if (!r) return false;
+          const freq = r.freq || "daily";
+          if (freq === "daily") return true;
+          if (freq === "weekly") return Array.isArray(r.weekdays) && r.weekdays.map(Number).includes(day);
+          if (freq === "monthly") return Number(r.monthDay) === date;
+          if (freq === "yearly") return Number(r.yearMonth) === month && Number(r.yearDay) === date;
+          return false;
+        });
+      }
+
+      const listEl = document.getElementById("routineList");
+      const subtitleEl = document.getElementById("subtitle");
+      const mode = new URLSearchParams(window.location.search).get("mode");
+      const routines = getDueRoutinesForToday();
+
+      const dateStr = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+      if (subtitleEl) {
+        subtitleEl.textContent = (mode === "work" ? "Work · " : "") + dateStr;
+      }
+
+      if (!routines.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-msg";
+        empty.textContent = "All clear — ready to start your day.";
+        listEl.appendChild(empty);
+      } else {
+        routines.slice(0, 8).forEach(function (r, idx) {
+          const pill = document.createElement("div");
+          pill.className = "routine-pill";
+          pill.style.animationDelay = (140 + idx * 140) + "ms";
+
+          const dot = document.createElement("span");
+          dot.className = "routine-dot";
+          dot.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path></svg>';
+
+          const text = document.createElement("div");
+          text.className = "routine-text";
+          const title = document.createElement("div");
+          title.className = "routine-title";
+          title.textContent = r.title || "Routine";
+          const meta = document.createElement("div");
+          meta.className = "routine-meta";
+          meta.textContent = (r.freq || "daily") + (r.note ? " · " + r.note : "");
+          text.append(title, meta);
+
+          pill.append(dot, text);
+          listEl.appendChild(pill);
+        });
+      }
+
+      const durationMs = 10000;
+      let finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "kineta:splashDone" }, "*");
+          } else {
+            window.location.href = "./index.html";
+          }
+        } catch (e) {
+          window.location.href = "./index.html";
+        }
+      }
+
+      const bar = document.getElementById("progressBar");
+      if (bar) {
+        requestAnimationFrame(function () {
+          bar.style.transitionDuration = durationMs + "ms";
+          bar.style.width = "100%";
+        });
+      }
+
+      /* Gently falling snow animating across the dark blue sky */
+      (function startSnow() {
+        const canvas = document.getElementById("swooshCanvas");
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext("2d");
+        let w = 0;
+        let h = 0;
+
+        const flakeCount = 90;
+        let flakes = [];
+
+        function seedFlakes(width, height) {
+          flakes = Array.from({ length: flakeCount }, function () {
+            return {
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: 1.2 + Math.random() * 2.8,
+              speedY: 0.45 + Math.random() * 1.15,
+              driftX: (Math.random() - 0.5) * 0.5,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.35 + Math.random() * 0.55
+            };
+          });
+        }
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const nextW = window.innerWidth || document.documentElement.clientWidth || 360;
+          const nextH = window.innerHeight || document.documentElement.clientHeight || 640;
+          const sizeChanged = Math.abs(nextW - w) > 20 || Math.abs(nextH - h) > 20;
+          w = nextW;
+          h = nextH;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (!flakes.length || sizeChanged) {
+            seedFlakes(w, h);
+          }
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        let t = 0;
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          t += 0.012;
+
+          ctx.fillStyle = "#f8fafc";
+          flakes.forEach(function (f) {
+            f.y += f.speedY;
+            f.x += f.driftX + Math.sin(t + f.phase) * 0.35;
+
+            if (f.y > h + 8) {
+              f.y = -8;
+              f.x = Math.random() * w;
+            }
+            if (f.x > w + 8) f.x = -8;
+            if (f.x < -8) f.x = w + 8;
+
+            ctx.globalAlpha = f.alpha;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(draw);
+        }
+
+        requestAnimationFrame(draw);
+      })();
+
+      setTimeout(finish, durationMs);
+      document.getElementById("stage").addEventListener("click", finish);
+      document.getElementById("stage").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Escape") finish();
+      });
+    })();
+  </script>
+</body>
+</html>
