@@ -2596,34 +2596,57 @@
           return;
         }
 
-        const permission = await Notification.requestPermission();
-        if (permission !== "granted") {
-          setPushStatus("Notifications blocked");
-          showToast("Notification permission denied");
-          return;
-        }
+        const withTimeout = (promise, ms, label) =>
+          Promise.race([
+            promise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error(label + " timed out")), ms))
+          ]);
 
         try {
-          setPushStatus("Subscribing...");
-          const keyRes = await fetch(base + "/vapid-public-key", { headers: buildWorkerHeaders(false) });
-          if (!keyRes.ok) throw new Error("VAPID key " + keyRes.status);
+          setPushStatus("Step 1/4: Requesting permission...");
+          const permission = await Notification.requestPermission();
+          if (permission !== "granted") {
+            setPushStatus("Notifications blocked");
+            showToast("Notification permission denied");
+            return;
+          }
+
+          setPushStatus("Step 2/4: Fetching VAPID key...");
+          const keyRes = await withTimeout(
+            fetch(base + "/vapid-public-key", { headers: buildWorkerHeaders(false) }),
+            10000,
+            "VAPID fetch"
+          );
+          if (!keyRes.ok) throw new Error("VAPID key HTTP " + keyRes.status);
           const { publicKey } = await keyRes.json();
 
-          const reg = await navigator.serviceWorker.ready;
-          const subscription = await reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(publicKey)
-          });
+          setPushStatus("Step 3/4: Waiting for service worker...");
+          const reg = await withTimeout(navigator.serviceWorker.ready, 10000, "Service worker ready");
 
-          const subRes = await fetch(base + "/subscribe", {
-            method: "POST",
-            headers: buildWorkerHeaders(true),
-            body: JSON.stringify({
-              userId: syncConfig.personalKey || "kineta-default",
-              subscription
-            })
-          });
-          if (!subRes.ok) throw new Error("Subscribe " + subRes.status);
+          setPushStatus("Step 3.5/4: Registering with Android push...");
+          const subscription = await withTimeout(
+            reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(publicKey)
+            }),
+            10000,
+            "pushManager.subscribe"
+          );
+
+          setPushStatus("Step 4/4: Saving to worker...");
+          const subRes = await withTimeout(
+            fetch(base + "/subscribe", {
+              method: "POST",
+              headers: buildWorkerHeaders(true),
+              body: JSON.stringify({
+                userId: syncConfig.personalKey || "kineta-default",
+                subscription
+              })
+            }),
+            10000,
+            "Worker /subscribe"
+          );
+          if (!subRes.ok) throw new Error("Subscribe HTTP " + subRes.status);
 
           setPushStatus("Subscribed & ready");
           const btn = document.getElementById("enablePushBtn");
@@ -2631,7 +2654,7 @@
           showToast("Push reminders enabled");
         } catch (err) {
           setPushStatus("Error: " + err.message);
-          showToast("Could not enable push");
+          showToast("Push error: " + err.message);
         }
       }
 
