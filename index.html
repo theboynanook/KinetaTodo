@@ -2396,6 +2396,14 @@
         return base + "/?key=" + encodeURIComponent(key);
       }
 
+      function scheduleWorkerSync() {
+        clearTimeout(syncDebounceTimer);
+        if (!String(syncConfig.workerUrl || "").trim()) return;
+        syncDebounceTimer = setTimeout(function () {
+          syncModeWithWorker(currentModePrefix(), false);
+        }, 1200);
+      }
+
       async function syncModeWithWorker(mode, manual) {
         const urlBase = String(syncConfig.workerUrl || "").trim();
         if (!urlBase) {
