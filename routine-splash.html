@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,96 +19,32 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Crazy animated, colorful plasma aurora backdrop */
-    /* Darker blue, seamless plasma aurora backdrop */
+    /* Sky-blue, seamless static backdrop (GPU-friendly) */
     .bg-aurora {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.22), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(30, 64, 175, 0.28), transparent 55%),
-        linear-gradient(135deg, #020617, #030a1c, #071430, #020617);
-      background-size: 220% 220%;
-      animation: bgShift 10s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 18%, rgba(125, 211, 252, 0.55), transparent 55%),
+        radial-gradient(circle at 80% 72%, rgba(56, 189, 248, 0.45), transparent 55%),
+        radial-gradient(circle at 50% 42%, rgba(186, 230, 253, 0.28), transparent 60%),
+        linear-gradient(180deg, #0ea5e9 0%, #0284c7 45%, #0369a1 100%);
     }
     .bg-aurora::before,
-    .bg-aurora::after {
-      content: "";
-      position: absolute;
-      width: 150vmax;
-      height: 150vmax;
-      border-radius: 42%;
-      filter: blur(78px);
-      opacity: 0.58;
-      mix-blend-mode: screen;
-    }
-    .bg-aurora::before {
-      top: -52%;
-      left: -42%;
-      background:
-        radial-gradient(circle at 30% 34%, #0284c7 0%, transparent 48%),
-        radial-gradient(circle at 70% 30%, #1d4ed8 0%, transparent 46%),
-        radial-gradient(circle at 50% 72%, #0f766e 0%, transparent 48%);
-      animation: flowA 8s ease-in-out infinite alternate;
-    }
-    .bg-aurora::after {
-      bottom: -54%;
-      right: -40%;
-      background:
-        radial-gradient(circle at 65% 58%, #312e81 0%, transparent 48%),
-        radial-gradient(circle at 32% 60%, #0369a1 0%, transparent 44%),
-        radial-gradient(circle at 60% 25%, #1e3a8a 0%, transparent 50%);
-      animation: flowB 9.5s ease-in-out infinite alternate;
-    }
+    .bg-aurora::after,
     .bg-prism {
-      position: fixed;
-      inset: -40%;
-      pointer-events: none;
-      opacity: 0.16;
-      filter: blur(72px);
-      mix-blend-mode: screen;
-      background: conic-gradient(
-        from 0deg,
-        #0284c7,
-        #1e40af,
-        #312e81,
-        #0f766e,
-        #0369a1,
-        #0284c7
-      );
-      animation: prismSpin 14s linear infinite;
-    }
-    @keyframes bgShift {
-      0%   { background-position: 0% 20%; }
-      50%  { background-position: 100% 80%; }
-      100% { background-position: 20% 100%; }
-    }
-    @keyframes flowA {
-      0%   { transform: translate3d(-10%, -8%, 0) rotate(0deg) scale(0.96); }
-      50%  { transform: translate3d(14%, 10%, 0) rotate(42deg) scale(1.16); }
-      100% { transform: translate3d(-4%, 14%, 0) rotate(78deg) scale(1.04); }
-    }
-    @keyframes flowB {
-      0%   { transform: translate3d(12%, 8%, 0) rotate(0deg) scale(1.08); }
-      50%  { transform: translate3d(-16%, -10%, 0) rotate(-48deg) scale(1.2); }
-      100% { transform: translate3d(6%, -14%, 0) rotate(-86deg) scale(0.98); }
-    }
-    @keyframes prismSpin {
-      from { transform: rotate(0deg) scale(1.1); }
-      to   { transform: rotate(360deg) scale(1.1); }
+      display: none;
     }
 
-    /* Full-screen canvas for glowing curving swooshes */
-    #swooshCanvas {
+    /* Full-screen canvas for gently falling snow */
+    #snowCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      mix-blend-mode: screen;
     }
 
     .stage {
@@ -162,8 +99,8 @@
     .routine-pill {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 13px 16px;
+      justify-content: center;
+      padding: 13px 18px;
       border-radius: 18px;
       background: rgba(15, 23, 42, 0.62);
       border: 1px solid rgba(125, 211, 252, 0.28);
@@ -174,27 +111,11 @@
       transform: translateY(18px) scale(0.96);
       animation: slideIn 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .routine-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid rgba(56, 189, 248, 0.85);
-      background: rgba(56, 189, 248, 0.16);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #7dd3fc;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
-    }
-    .routine-text {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
     .routine-title {
       font-size: 15px;
       font-weight: 600;
       color: #f8fafc;
+      text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -276,7 +197,7 @@
 <body>
   <div class="bg-aurora" aria-hidden="true"></div>
   <div class="bg-prism" aria-hidden="true"></div>
-  <canvas id="swooshCanvas" aria-hidden="true"></canvas>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <div class="grass-plane" aria-hidden="true">
     <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -356,21 +277,11 @@
           pill.className = "routine-pill";
           pill.style.animationDelay = (140 + idx * 140) + "ms";
 
-          const dot = document.createElement("span");
-          dot.className = "routine-dot";
-          dot.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path></svg>';
-
-          const text = document.createElement("div");
-          text.className = "routine-text";
           const title = document.createElement("div");
           title.className = "routine-title";
           title.textContent = r.title || "Routine";
-          const meta = document.createElement("div");
-          meta.className = "routine-meta";
-          meta.textContent = (r.freq || "daily") + (r.note ? " · " + r.note : "");
-          text.append(title, meta);
 
-          pill.append(dot, text);
+          pill.appendChild(title);
           listEl.appendChild(pill);
         });
       }
@@ -399,15 +310,15 @@
         });
       }
 
-      /* Gently falling snow animating across the dark blue sky */
+      /* Heavy falling snow animating smoothly across the sky-blue backdrop */
       (function startSnow() {
-        const canvas = document.getElementById("swooshCanvas");
+        const canvas = document.getElementById("snowCanvas");
         if (!canvas || !canvas.getContext) return;
         const ctx = canvas.getContext("2d");
         let w = 0;
         let h = 0;
 
-        const flakeCount = 90;
+        const flakeCount = 120;
         let flakes = [];
 
         function seedFlakes(width, height) {
@@ -415,11 +326,11 @@
             return {
               x: Math.random() * width,
               y: Math.random() * height,
-              r: 1.2 + Math.random() * 2.8,
-              speedY: 0.45 + Math.random() * 1.15,
-              driftX: (Math.random() - 0.5) * 0.5,
+              r: 1.4 + Math.random() * 3.0,
+              speedY: 0.6 + Math.random() * 1.4,
+              driftX: (Math.random() - 0.5) * 0.6,
               phase: Math.random() * Math.PI * 2,
-              alpha: 0.35 + Math.random() * 0.55
+              alpha: 0.4 + Math.random() * 0.55
             };
           });
         }
@@ -450,7 +361,7 @@
           ctx.fillStyle = "#f8fafc";
           flakes.forEach(function (f) {
             f.y += f.speedY;
-            f.x += f.driftX + Math.sin(t + f.phase) * 0.35;
+            f.x += f.driftX + Math.sin(t + f.phase) * 0.4;
 
             if (f.y > h + 8) {
               f.y = -8;
@@ -481,3 +392,4 @@
   </script>
 </body>
 </html>
+```
