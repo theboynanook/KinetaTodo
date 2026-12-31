@@ -92,17 +92,27 @@
     }
     .routine-list::-webkit-scrollbar { display: none; }
 
+    .routine-section-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 2px;
+      opacity: 0;
+      animation: fadeDown 420ms ease 100ms forwards;
+    }
+
     .routine-pill {
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 13px 18px;
       border-radius: 18px;
-      background: rgba(15, 23, 42, 0.62);
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: none;
       opacity: 0;
       transform: translateY(18px) scale(0.96);
       animation: slideIn 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -110,7 +120,7 @@
     .routine-title {
       font-size: 15px;
       font-weight: 600;
-      color: #f8fafc;
+      color: #ffffff;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -254,32 +264,44 @@
 
       const listEl = document.getElementById("routineList");
       const subtitleEl = document.getElementById("subtitle");
+      const hintEl = document.querySelector(".hint");
       const mode = new URLSearchParams(window.location.search).get("mode");
       const routines = getDueRoutinesForToday();
 
       const dateStr = new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
       if (subtitleEl) {
-        subtitleEl.textContent = (mode === "work" ? "Work · " : "") + dateStr;
+        if (!routines.length) {
+          subtitleEl.style.display = "none";
+        } else {
+          subtitleEl.textContent = (mode === "work" ? "Work · " : "") + dateStr;
+        }
+      }
+      if (hintEl && !routines.length) {
+        hintEl.style.display = "none";
       }
 
-      if (!routines.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-msg";
-        empty.textContent = "All clear — ready to start your day.";
-        listEl.appendChild(empty);
-      } else {
-        routines.slice(0, 8).forEach(function (r, idx) {
-          const pill = document.createElement("div");
-          pill.className = "routine-pill";
-          pill.style.animationDelay = (140 + idx * 140) + "ms";
+      if (listEl) {
+        if (!routines.length) {
+          listEl.style.display = "none";
+        } else {
+          const label = document.createElement("div");
+          label.className = "routine-section-label";
+          label.textContent = "Today's Routines";
+          listEl.appendChild(label);
 
-          const title = document.createElement("div");
-          title.className = "routine-title";
-          title.textContent = r.title || "Routine";
+          routines.slice(0, 8).forEach(function (r, idx) {
+            const pill = document.createElement("div");
+            pill.className = "routine-pill";
+            pill.style.animationDelay = (140 + idx * 140) + "ms";
 
-          pill.appendChild(title);
-          listEl.appendChild(pill);
-        });
+            const title = document.createElement("div");
+            title.className = "routine-title";
+            title.textContent = r.title || "Routine";
+
+            pill.appendChild(title);
+            listEl.appendChild(pill);
+          });
+        }
       }
 
       const durationMs = 10000;
@@ -380,10 +402,13 @@
       })();
 
       setTimeout(finish, durationMs);
-      document.getElementById("stage").addEventListener("click", finish);
-      document.getElementById("stage").addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " " || e.key === "Escape") finish();
-      });
+      const stageEl = document.getElementById("stage");
+      if (stageEl) {
+        stageEl.addEventListener("click", finish);
+        stageEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "Escape") finish();
+        });
+      }
     })();
   </script>
 </body>
