@@ -3084,7 +3084,7 @@
         const list = document.getElementById("archiveList");
         const titleEl = document.getElementById("archiveTitle");
         const clearBtn = document.getElementById("clearArchivePageBtn");
-        const completed = tasks.filter(function (t) { return !!t.completed; });
+        const completed = tasks.filter(function (t) { return !!t.completed && !!t.archivedAt; });
         if (titleEl) titleEl.textContent = "Archive (" + completed.length + ")";
         if (clearBtn) clearBtn.textContent = isClearArchiveConfirming ? "Confirm clear?" : "Clear all";
         if (!list) return;
